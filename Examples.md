@@ -9,7 +9,7 @@ actions; their exact card names can vary.
 
 **On this page**
 
-- [Before trying a recipe](#before-trying-a-recipe)
+- [Before you start](#before-you-start)
 - [Camera snapshots](#save-a-camera-snapshot-to-a-nas)
 - [Audio playback](#play-an-audio-file-on-a-speaker)
 - [Text and HTML files](#save-text-or-html-as-a-file)
@@ -19,15 +19,17 @@ actions; their exact card names can vary.
 - [Errors and execution order](#handle-errors-and-execution-order)
 - [Next steps](#next-steps)
 
-## Before trying a recipe
+<a id="before-trying-a-recipe"></a>
 
-For recipes using FTP, first complete the
+## Before you start
+
+For examples using FTP, first complete the
 [small-file transfer check](Getting-Started#verify-your-first-file-transfer).
 Use a writable test folder and sample files that you can safely replace.
 
 > [!WARNING]
 > Saving to an existing filename replaces that file. Use unused test names
-> before trying an upload recipe on important data.
+> before trying an upload example on important data.
 
 - Replace server, folder, camera, and speaker selections with your own.
 - Names such as `doorbell-test.jpg`, `track.mp3`, and `temperature.txt` are
@@ -248,7 +250,7 @@ uses 30 seconds; the test above uses 60 seconds.*
 ## Process several FTP images
 
 **Requires:** a working FTP Connection, a folder containing known image files,
-and JSON Handler. The linked AVD recipe also requires Device Capabilities
+and JSON Handler. The linked AVD example also requires Device Capabilities
 and Advanced Flow.
 
 Use **Get files (JSON)** to obtain a JSON array of paths, then use JSON Handler
@@ -264,7 +266,7 @@ It covers the named loop, per-item image token, and **Set Camera Image** action.
 
 **Expected result:** each valid path produces an image update on the selected
 AVD camera field. The field shows one image at a time; use a small collection
-first and follow the linked recipe's timing and path-handling guidance.
+first and follow the linked example's timing and path-handling guidance.
 
 Use known image files only. Pass each individual path, not the whole JSON
 array, into **Get an Image Token**. Do not add the selected directory again
@@ -290,7 +292,7 @@ may overwrite a file or create additional archive copies.
 
 ## Next steps
 
-After a small recipe succeeds, find its [individual card reference](Flows)
+After a small example works, find its [individual card reference](Flows)
 for argument details, and use [BLL coding](BLL-Coding) if filenames must vary.
-For a failed recipe, start with the matching
+If an example does not work, start with the matching
 [troubleshooting symptom](Troubleshooting) before adding schedules or loops.
