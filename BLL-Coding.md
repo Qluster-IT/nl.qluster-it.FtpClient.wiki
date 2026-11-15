@@ -48,6 +48,17 @@ distinguish repeated saves. Older named formats in the
 [original forum example](https://community.homey.app/t/70876/106) may produce
 punctuation unsuitable for filenames.
 
+## Other uses of BLL
+
+BLL also helps provide FTP Client's image and URL helpers. Check the
+[FTP Connection action references](FTP-Connection-Flow-Actions) for each
+card's requirements before building an image or URL Flow.
+
+The separate [BLL-to-FTP guide](https://github.com/Qluster-IT/nl.qluster-it.BetterLogicLibrary/wiki/App-FTP-Client)
+also explains how to save a BLL variable export with FTP Client. This passes
+file contents between the apps; it does not enable expressions in the
+base64 **File** field.
+
 ## Next steps
 
 Try the [fixed-name camera example](Examples#save-a-camera-snapshot-to-a-nas)
