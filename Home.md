@@ -9,7 +9,7 @@ actions, generate file URLs, or create and save image tokens.
 | Add a server and open its file browser | [Getting started](Getting-Started) |
 | Configure a connection or its file URLs | [FTP Connection device](FTP-Connection) |
 | Browse, upload, download, or organize files | [Devices](Devices) |
-| Use FTP files in a Flow | [Flow actions](Flow-Actions) |
+| Use FTP files in a Flow | [FTP Connection Flows](FTP-Connection-Flows) |
 | Save camera snapshots, play audio, or export text | [Examples](Examples) |
 | Fix a connection or file-access problem | [Troubleshooting](Troubleshooting) |
 

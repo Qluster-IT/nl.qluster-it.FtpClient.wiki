@@ -48,6 +48,10 @@ Local HTTPS still requires access to your home network.
 
 ## File browser
 
+For this device's five action cards, see
+[FTP Connection Flows](FTP-Connection-Flows). Each card has a dedicated page
+under the device's [Actions index](FTP-Connection-Flow-Actions).
+
 The browser is available from the device's **Repair** view in Homey. It can:
 
 - List folders and files, and switch between grid and list views.

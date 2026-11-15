@@ -9,3 +9,4 @@ settings to change the connection or file URL behavior.
 
 - [FTP Connection](FTP-Connection) — pairing, settings, file browser, and URL
   behavior.
+  - [Flows](FTP-Connection-Flows) — this device's Flow cards and action pages.

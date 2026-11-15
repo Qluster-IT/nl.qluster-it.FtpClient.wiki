@@ -97,8 +97,9 @@ folder to check the result.
 ## Use the Flow cards
 
 FTP Client's action cards can create temporary URLs, list files, create image
-tokens, and save data to an FTP server. See [Flow actions](Flow-Actions) for
-arguments, outputs, and examples.
+tokens, and save data to an FTP server. See [Flows](Flows) for app-level cards
+and [FTP Connection Flows](FTP-Connection-Flows) for device-specific cards,
+with arguments, outputs, and examples on each card's page.
 
 For complete workflows, see [Examples](Examples) and
 [BLL coding](BLL-Coding).
