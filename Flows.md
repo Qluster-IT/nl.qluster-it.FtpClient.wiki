@@ -1,7 +1,7 @@
 # Flows
 
-FTP Client provides six **action** cards. It has no trigger or condition
-cards of its own; start your Flow with a trigger from Homey or another app.
+FTP Client provides six **action** cards. Start your Flow with a trigger
+from Homey or another app.
 
 - [App-level Actions](Flow-Actions) — retrieve an image from an HTTP/HTTPS URL.
 - [FTP Connection Flows](FTP-Connection-Flows) — device-specific actions for

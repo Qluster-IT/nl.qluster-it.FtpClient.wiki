@@ -2,9 +2,8 @@
 
 [Devices](Devices) / [FTP Connection](FTP-Connection) / Flows
 
-The FTP Connection device provides five action cards. It has no device-specific
-trigger or condition cards; start your Flow with a trigger from Homey or
-another app.
+The FTP Connection device provides five action cards. Start your Flow with a
+trigger from Homey or another app.
 
 - [Actions](FTP-Connection-Flow-Actions) - list files, retrieve URLs and images,
   and upload data or image tokens.

@@ -1,7 +1,6 @@
 # Flow actions
 
-This page indexes app-level actions. FTP Client has one app-level action and
-no app-level trigger or condition cards.
+This page indexes FTP Client's app-level action.
 
 For complete workflows, see [Examples](Examples). See [BLL coding](BLL-Coding)
 for expressions in supported URL and filename fields.
