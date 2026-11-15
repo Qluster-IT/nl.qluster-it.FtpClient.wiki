@@ -35,8 +35,9 @@ Provide a direct image URL, set the availability to `60` seconds, and pass
 
 ![URL-to-image action with its Image output token](images/image-url-action.png)
 
-*Developer's [original community screenshot](https://community.homey.app/t/70876/74),
-in Dutch, showing a 30-second availability period.*
+*Historical [developer screenshot](https://community.homey.app/t/70876/74),
+in Dutch. The purple **Image** output feeds the consuming action. It uses
+30 seconds, while the example above uses 60 seconds.*
 
 For an FTP-hosted image, use [Get an Image Token](Flow-Actions-Get-an-Image-Token)
 instead. See [Examples](Examples) for complete workflows.

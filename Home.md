@@ -29,8 +29,9 @@ over the network. The FTP server must be running and its address, port, and
 credentials must be available.
 
 FTP Client depends on the **Better Logic Library** app for resources used by
-the file browser and URL features. Install and enable Better Logic Library on
-Homey as well as FTP Client.
+the file browser and URL features.
+[Install Better Logic Library](https://homey.app/a/net.i-dev.betterlogic/)
+and enable it on Homey as well as FTP Client.
 
 **Recommended first visit:** follow [Getting started](Getting-Started) to
 connect a server and verify a small file transfer. Then try the
@@ -53,8 +54,9 @@ settings and Flow cards can change between app versions.
 
 ![FTP Client repair view showing folders and audio files in a grid](images/file-browser-grid.png)
 
-*Original screenshot from the developer's [community topic](https://community.homey.app/t/70876/11).
-The surrounding Homey interface and language may differ in your version.*
+*Historical [developer screenshot](https://community.homey.app/t/70876/11).
+The list/grid controls are at the top; folders and files appear below.
+The surrounding Homey interface is in Dutch and may differ from your version.*
 
 ## Installation and support
 

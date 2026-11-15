@@ -1,5 +1,7 @@
 # Examples
 
+[Home](Home) / Examples
+
 These workflows build on examples discussed in the
 [FTP Client community topic](https://community.homey.app/t/70876), with details
 checked against the current app. Other apps supply the triggers and consuming
@@ -15,12 +17,17 @@ actions; their exact card names can vary.
 - [HTTP images](#retrieve-an-image-from-an-http-url)
 - [Several FTP images](#process-several-ftp-images)
 - [Errors and execution order](#handle-errors-and-execution-order)
+- [Next steps](#next-steps)
 
 ## Before trying a recipe
 
 For recipes using FTP, first complete the
 [small-file transfer check](Getting-Started#verify-your-first-file-transfer).
 Use a writable test folder and sample files that you can safely replace.
+
+> [!WARNING]
+> Saving to an existing filename replaces that file. Use unused test names
+> before trying an upload recipe on important data.
 
 - Replace server, folder, camera, and speaker selections with your own.
 - Names such as `doorbell-test.jpg`, `track.mp3`, and `temperature.txt` are
@@ -50,14 +57,16 @@ your camera returns another format.
 
 ```mermaid
 flowchart TD
-  Event["Doorbell event or test trigger"] --> Snapshot["Obtain camera Image token"]
+  Event["Doorbell or test trigger"] --> Snapshot["Get camera Image token"]
   Snapshot -->|"Image token"| Save["FTP Client: Save Image Token"]
-  Save -->|"success"| Check["Verify doorbell-test.jpg in the FTP folder"]
-  Save -->|"error"| Report["Notify or log the failure"]
+  Save -->|"success"| Check["Check saved image"]
+  Save -->|"error"| Report["Report failure"]
 ```
 
 *Connection diagram for Advanced Flow, not a screenshot. Choose the snapshot
-and notification/logging cards provided by your installed apps.*
+and notification/logging cards provided by your installed apps. Use the
+diagram's zoom controls on small screens; the steps and token mapping above
+also describe the connections in text.*
 
 **Expected result:** the selected folder contains `doorbell-test.jpg`, and
 opening it shows the snapshot supplied to the Flow.
@@ -122,16 +131,24 @@ does not return a URL.
 
 ### First test without a script
 
+Copy this value into **File**, without adding quotes:
+
+```text
+MjA=
+```
+
 1. Add **Save File from base64** to a Flow you can run manually.
 2. Select your FTP Connection and a writable test directory.
-3. Enter `MjA=` in **File** and `temperature.txt` in the filename field.
+3. Paste the base64 value above into **File** and enter `temperature.txt`
+   in the filename field.
 4. Run the Flow, refresh the folder in **Repair**, and download the file.
 
 **Expected result:** `temperature.txt` contains exactly `20`.
 
 ### Generate content with HomeyScript
 
-For longer or dynamic content, install HomeyScript and use its action that
+For longer or dynamic content, install
+[HomeyScript](https://homey.app/a/com.athom.homeyscript/) and use its action that
 returns a text token. For example:
 
 ```javascript
@@ -219,8 +236,9 @@ registered until FTP Client restarts.
 
 ![FTP Client URL-to-image action showing its Image output token](images/image-url-action.png)
 
-*Developer's [original Flow screenshot](https://community.homey.app/t/70876/74),
-in Dutch. It shows a 30-second availability period.*
+*Historical [developer screenshot](https://community.homey.app/t/70876/74),
+in Dutch. The purple **Image** output feeds the consuming action. The screenshot
+uses 30 seconds; the test above uses 60 seconds.*
 
 ## Process several FTP images
 
@@ -264,3 +282,10 @@ For a failed test, locate the first failing card, correct its input or server
 configuration, and run the small test again. See [Troubleshooting](Troubleshooting)
 for checks and verification steps. Avoid uncontrolled retries: a repeated save
 may overwrite a file or create additional archive copies.
+
+## Next steps
+
+After a small recipe succeeds, find its [individual card reference](Flows)
+for argument details, and use [BLL coding](BLL-Coding) if filenames must vary.
+For a failed recipe, start with the matching
+[troubleshooting symptom](Troubleshooting) before adding schedules or loops.

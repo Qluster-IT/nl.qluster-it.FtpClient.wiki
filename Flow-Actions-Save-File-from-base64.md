@@ -34,8 +34,18 @@ Changing the filename's extension does not convert the underlying format.
 
 ## Example
 
+> [!WARNING]
+> Use an unused test filename. Running the save again with the same path
+> replaces the existing file.
+
 To save a text file containing `20`, supply `MjA=` in **File**, select the
 destination directory, and enter `temperature.txt` as the filename.
+
+Copy this into **File**:
+
+```text
+MjA=
+```
 
 For longer text or HTML, generate the base64 with
 `Buffer.from(text, 'utf8').toString('base64')` in HomeyScript. See the

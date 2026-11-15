@@ -34,6 +34,10 @@ The source token must still be available when the action reads its stream.
 
 ## Example
 
+> [!WARNING]
+> Saves replace a file when the destination path already exists. Use a test
+> folder and check the resolved filename before saving important images.
+
 Supply a camera's Image token, select the destination folder, and use
 `doorbell-{[ Date.now() ]}.jpg` as the filename to retain successive snapshots.
 Runs in the same millisecond can still collide; add another distinguishing

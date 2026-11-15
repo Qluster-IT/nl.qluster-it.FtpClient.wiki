@@ -1,5 +1,7 @@
 # FTP Connection device
 
+[Devices](Devices) / FTP Connection
+
 An FTP Connection device connects Homey to one FTP server. FTP Client can use
 the connection for its file browser and Flow actions.
 
@@ -11,6 +13,7 @@ the connection for its file browser and Flow actions.
 - [File browser](#file-browser)
 - [Choosing transfer settings](#choosing-transfer-settings)
 - [Connection security](#connection-security)
+- [Next steps](#next-steps)
 
 ## Pairing
 
@@ -99,11 +102,15 @@ then change one setting at a time and repeat the relevant test.
 
 ## Connection security
 
+> [!WARNING]
+> **Allow incorrect certificate** disables certificate validation. Prefer a
+> valid certificate and matching hostname; use this exception only for a
+> server you trust.
+
 Use the server's configured FTP or FTPS mode. If an FTPS connection fails,
 check that **Secure** matches the server configuration. If the server uses a
 self-signed or otherwise untrusted certificate, **Allow incorrect
-certificate** may be required, but it disables certificate validation for that
-connection.
+certificate** may be required.
 
 The FTP server must be reachable from Homey. Choosing a local or cloud URL mode
 controls how clients reach files served through Homey; it does not change how
@@ -113,3 +120,11 @@ FTP Client uses FTP or FTPS, not SFTP over SSH. Plain FTP sends credentials
 and data without encryption; prefer FTPS, especially for internet-hosted servers.
 Use a hostname matching the server's certificate and a valid certificate where
 possible, rather than disabling certificate validation.
+
+## Next steps
+
+Once the connection passes the
+[small-file transfer check](Getting-Started#verify-your-first-file-transfer),
+choose a card from [FTP Connection Flowcards](FTP-Connection-Flowcards).
+For a failed connection, use the
+[ordered troubleshooting checks](Troubleshooting#the-device-cannot-connect).

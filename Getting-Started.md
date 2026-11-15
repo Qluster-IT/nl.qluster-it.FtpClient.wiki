@@ -1,5 +1,7 @@
 # Getting started
 
+[Home](Home) / Getting started
+
 **On this page**
 
 - [Requirements](#requirements)
@@ -10,6 +12,7 @@
 - [Micro Web Server](#use-micro-web-server-on-homey)
 - [HTTP/FTP Server](#use-httpftp-server-on-homey)
 - [NAS or another server](#connect-a-nas-or-another-ftp-server)
+- [Next steps](#next-steps)
 
 ## Requirements
 
@@ -77,6 +80,10 @@ Delete only the test file when finished.
 Open the FTP Connection device's **Repair** view. The browser starts at the
 directory the FTP server exposes to the account.
 
+> [!WARNING]
+> Deleting a file or folder can permanently remove its contents. Check the
+> selected item before deleting; FTP Client cannot undo the deletion.
+
 - Use the list and grid controls to change the display.
 - Open a folder to browse it. Use the parent-folder control to move up.
 - Use a folder's controls or context menu to create, rename, or delete folders,
@@ -85,14 +92,14 @@ directory the FTP server exposes to the account.
 - Drag a file or folder onto another folder to move it. On a phone or tablet,
   select the item first, then begin dragging.
 
-Deleting a folder can remove its contents. Confirm the deletion carefully; it
-cannot be undone from FTP Client.
-
 ![Folder context menu with Delete, Rename, New, and Upload file(s) controls](images/folder-context-menu.png)
 
-*Developer's [original context-menu screenshot](https://community.homey.app/t/70876/11).
+*Historical [developer screenshot](https://community.homey.app/t/70876/11).
+Look for **Upload file(s)** in the folder context menu. The surrounding
+Homey interface is in Dutch and may differ from your version.*
+
 Right-click or long-press within a folder to access its upload command,
-including when the folder is empty.*
+including when the folder is empty.
 
 Selecting files in the upload picker starts the upload; there is no separate
 confirmation button. Wait for the operation to complete, then refresh the
@@ -150,3 +157,10 @@ If discovery is unavailable, a custom connection works without it.
 
 **FTPS and SFTP are different protocols.** FTP Client supports FTP and FTPS,
 not SSH-based SFTP. Enabling **Secure** does not make an SFTP server compatible.
+
+## Next steps
+
+- [Verify a small file transfer](#verify-your-first-file-transfer) after choosing
+  any of the server setups above.
+- Try [saving a text file from a Flow](Examples#first-test-without-a-script).
+- Use the [Flowcard tables](Flows) to choose the next action for your workflow.
