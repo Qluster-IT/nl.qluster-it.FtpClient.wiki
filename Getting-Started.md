@@ -1,11 +1,30 @@
 # Getting started
 
+**On this page**
+
+- [Requirements](#requirements)
+- [Add an FTP connection](#add-an-ftp-connection)
+- [Verify your first file transfer](#verify-your-first-file-transfer)
+- [Browse and manage files](#browse-and-manage-files)
+- [Use the Flow cards](#use-the-flow-cards)
+- [Micro Web Server](#use-micro-web-server-on-homey)
+- [HTTP/FTP Server](#use-httpftp-server-on-homey)
+- [NAS or another server](#connect-a-nas-or-another-ftp-server)
+
 ## Requirements
 
 - A local Homey that can connect to the FTP server.
-- FTP Client and the Better Logic Library app installed on Homey. Better Logic
-  Library supplies resources used by the file browser and URL features.
+- [FTP Client](https://homey.app/a/nl.qluster-it.FtpClient/) and
+  [Better Logic Library](https://homey.app/a/net.i-dev.betterlogic/) installed
+  and running on Homey. Better Logic Library supplies resources used by the
+  file browser and URL features.
 - The server's hostname or IP address, port, and login details.
+- An FTP account with access to the intended folder. Uploads, renames, moves,
+  and deletions also require the corresponding server permissions.
+
+Use your own server address and credentials. Filenames such as
+`ftpclient-test.txt` below are sample names; choose an unused test location
+so you do not replace an existing file.
 
 ## Add an FTP connection
 
@@ -24,6 +43,70 @@
 
 The default FTP port is **21**. Your server may use a different port; use the
 port configured on that server.
+
+**Expected result:** the Repair view shows the folders/files accessible to
+the FTP account, or an empty directory if it contains nothing yet. Pairing
+alone does not prove that the address or login works. If the listing fails,
+follow [connection troubleshooting](Troubleshooting#the-device-cannot-connect).
+
+## Verify your first file transfer
+
+Do this before building a larger Flow. It verifies the connection, write
+permissions, and download access using a harmless text file.
+
+1. Create a small text file named `ftpclient-test.txt` on your computer or
+   phone, containing `FTP Client test`.
+2. Open the FTP Connection's **Repair** view and choose a writable test folder.
+3. Right-click or long-press inside the folder, choose **Upload file(s)**,
+   and select the test file. Selection starts the upload immediately.
+4. Wait for the loading overlay to finish, then refresh the folder.
+5. Download `ftpclient-test.txt` using its download control and open it.
+
+**Expected result:** the uploaded file appears in the chosen folder and the
+downloaded copy contains exactly `FTP Client test`. This confirms a basic
+round trip, not every possible file size or format.
+
+If the upload fails, check
+[upload troubleshooting](Troubleshooting#upload-selection-has-no-confirmation-button).
+If the download fails, check
+[URL troubleshooting](Troubleshooting#a-file-url-or-download-cannot-be-opened).
+Delete only the test file when finished.
+
+## Browse and manage files
+
+Open the FTP Connection device's **Repair** view. The browser starts at the
+directory the FTP server exposes to the account.
+
+- Use the list and grid controls to change the display.
+- Open a folder to browse it. Use the parent-folder control to move up.
+- Use a folder's controls or context menu to create, rename, or delete folders,
+  or upload one or more files into it.
+- Use a file's controls or context menu to download, rename, or delete it.
+- Drag a file or folder onto another folder to move it. On a phone or tablet,
+  select the item first, then begin dragging.
+
+Deleting a folder can remove its contents. Confirm the deletion carefully; it
+cannot be undone from FTP Client.
+
+![Folder context menu with Delete, Rename, New, and Upload file(s) controls](images/folder-context-menu.png)
+
+*Developer's [original context-menu screenshot](https://community.homey.app/t/70876/11).
+Right-click or long-press within a folder to access its upload command,
+including when the folder is empty.*
+
+Selecting files in the upload picker starts the upload; there is no separate
+confirmation button. Wait for the operation to complete, then refresh the
+folder to check the result.
+
+## Use the Flow cards
+
+FTP Client's action cards can create temporary URLs, list files, create image
+tokens, and save data to an FTP server. See [Flows](Flows) for app-level cards
+and [FTP Connection Flowcards](FTP-Connection-Flowcards) for device-specific cards,
+with arguments, outputs, and examples on each card's page.
+
+For complete workflows, see [Examples](Examples) and
+[BLL coding](BLL-Coding).
 
 ## Use Micro Web Server on Homey
 
@@ -67,39 +150,3 @@ If discovery is unavailable, a custom connection works without it.
 
 **FTPS and SFTP are different protocols.** FTP Client supports FTP and FTPS,
 not SSH-based SFTP. Enabling **Secure** does not make an SFTP server compatible.
-
-## Browse and manage files
-
-Open the FTP Connection device's **Repair** view. The browser starts at the
-directory the FTP server exposes to the account.
-
-- Use the list and grid controls to change the display.
-- Open a folder to browse it. Use the parent-folder control to move up.
-- Use a folder's controls or context menu to create, rename, or delete folders,
-  or upload one or more files into it.
-- Use a file's controls or context menu to download, rename, or delete it.
-- Drag a file or folder onto another folder to move it. On a phone or tablet,
-  select the item first, then begin dragging.
-
-Deleting a folder can remove its contents. Confirm the deletion carefully; it
-cannot be undone from FTP Client.
-
-![Folder context menu with Delete, Rename, New, and Upload file(s) controls](images/folder-context-menu.png)
-
-*Developer's [original context-menu screenshot](https://community.homey.app/t/70876/11).
-Right-click or long-press within a folder to access its upload command,
-including when the folder is empty.*
-
-Selecting files in the upload picker starts the upload; there is no separate
-confirmation button. Wait for the operation to complete, then refresh the
-folder to check the result.
-
-## Use the Flow cards
-
-FTP Client's action cards can create temporary URLs, list files, create image
-tokens, and save data to an FTP server. See [Flows](Flows) for app-level cards
-and [FTP Connection Flowcards](FTP-Connection-Flowcards) for device-specific cards,
-with arguments, outputs, and examples on each card's page.
-
-For complete workflows, see [Examples](Examples) and
-[BLL coding](BLL-Coding).

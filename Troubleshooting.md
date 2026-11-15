@@ -1,89 +1,151 @@
 # Troubleshooting
 
+Find the symptom below, work through the checks in order, and verify the result
+before continuing your Flow. Use the
+[small-file transfer test](Getting-Started#verify-your-first-file-transfer)
+to separate a basic FTP problem from an integration problem.
+
+**On this page**
+
+- [Server not discovered](#the-ftp-server-is-not-listed-during-pairing)
+- [Connection fails](#the-device-cannot-connect)
+- [Browser does not load](#the-file-browser-does-not-load)
+- [Upload controls or missing files](#upload-selection-has-no-confirmation-button)
+- [Unreadable saved content](#a-saved-file-is-unreadable-or-contains-unexpected-characters)
+- [Overwrites or invalid filenames](#saved-images-overwrite-each-other-or-have-strange-filenames)
+- [URLs and downloads](#a-file-url-or-download-cannot-be-opened)
+- [Unexpected starting folder](#the-browser-starts-in-an-unexpected-folder)
+
 ## The FTP server is not listed during pairing
 
-Discovery only finds servers that advertise themselves on the local network.
-Choose a custom FTP Connection and enter the server's hostname or IP address
-and port. Confirm that the server is running and reachable from Homey.
+**Likely cause:** the server is not advertising FTP on the local network or
+Homey cannot discover the advertisement.
 
-For Synology, check whether Bonjour/mDNS is enabled in DSM's File Services
-settings. Discovery is optional; you can use a custom connection instead.
+1. Confirm the FTP service is running and accessible on the intended network.
+2. For Synology, check whether Bonjour/mDNS is enabled in DSM's File Services.
+3. If discovery remains unavailable, add a custom FTP Connection and enter
+   the server's hostname/IP address, port, and credentials.
+
+**Verify:** open the paired device's **Repair** view and check that a directory
+listing loads. An empty directory is a valid listing; pairing alone does not
+prove that the connection works.
 
 ## The device cannot connect
 
-- Check the hostname/IP address and port in the device settings.
+**Likely causes:** an incorrect address, port, credentials, protocol, or
+certificate configuration.
 
-## Upload selection has no confirmation button
+1. Check the hostname/IP address and port. Enter a hostname or IP, not a full
+   URL or a folder path.
+2. Verify the username and password against the FTP server. A successful login
+   from your computer helps confirm the credentials, but Homey must also be
+   able to reach the server from its own network.
+3. Check whether the service expects plain FTP or FTPS, then set **Secure**
+   accordingly. **Secure** means FTPS, not SSH-based SFTP.
+4. For FTPS, check that the hostname matches a valid server certificate.
+   Only consider **Allow incorrect certificate** for a trusted server when
+   certificate validation cannot be resolved; it disables validation.
 
-Choosing files starts the upload automatically. Wait for the loading overlay
-to finish and refresh the directory. If nothing appears, verify the FTP
-account's write permissions and FTP/FTPS settings. The browser's upload
-command is available from the folder context menu, including in empty folders.
+An SSH/SFTP-only service on port `22` will not work with this app. Ask the
+provider whether FTPS is available instead of disabling encryption as a
+routine internet-connection workaround. See the
+[community explanation](https://community.homey.app/t/70876/181).
 
-## A saved file is unreadable or contains unexpected characters
-
-**Save File from base64** decodes its input as base64. Plain text or a sensor
-number is not a valid substitute. Convert text to base64 first, or use an
-export token that already contains base64. See [Examples](Examples).
-
-For large exports, an HTTP `413` response indicates a request-size limit.
-Try a smaller export and identify which action fails. Browser uploads are
-split into request parts; that does not guarantee the same limits for a
-large Flow token supplied by another app.
-
-## Saved images overwrite each other or have strange filenames
-
-The filename field is the complete destination filename, including its
-extension. A fixed name replaces the previous file. Use a timestamp or
-another varying value to preserve history.
-
-Some date/time formats contain slashes or colons that the server's filesystem
-does not accept. See [BLL coding](BLL-Coding) for a timestamp-based filename.
-- Verify the username and password with the FTP server.
-- Check whether the server expects plain FTP or FTPS and set **Secure**
-  accordingly.
-- If FTPS uses a certificate Homey cannot validate, check the certificate
-  configuration. Only use **Allow incorrect certificate** for a server you
-  trust.
-
-**Secure** means FTPS, not SFTP. An SSH/SFTP-only service on port `22` will
-not work with this app. Ask the server provider whether FTPS is available.
-Do not disable encryption as a routine workaround for an internet connection.
-
-For a hostname/certificate mismatch, prefer a hostname that matches the
-certificate and resolves to a reachable server address. The
-[community discussion](https://community.homey.app/t/70876/181) confirms the
-difference between SFTP and FTPS.
+**Verify:** reopen **Repair** and confirm the listing loads. Then upload and
+download a small test file; listing permission and write permission can differ.
 
 ## The file browser does not load
 
-The repair view uses resources supplied by the Better Logic Library app.
-Install and enable Better Logic Library on Homey, then reopen the repair view.
-Also check that the FTP Connection device can connect to the server.
+**Likely causes:** missing BLL resources or a connection failure.
+
+1. Confirm Better Logic Library is installed and running on Homey.
+2. Close and reopen the repair view after enabling it.
+3. If the interface appears but cannot list files, follow
+   [connection checks](#the-device-cannot-connect).
+
+**Verify:** the browser controls and an FTP directory listing are visible.
+
+## Upload selection has no confirmation button
+
+**Expected behavior:** selecting files starts the upload automatically. There
+is no separate confirmation button.
+
+1. Open the folder context menu to choose **Upload file(s)**, including in
+   an empty folder.
+2. Select a small test file and wait for the loading overlay to finish.
+3. Refresh the directory. If the file is missing, verify that the account can
+   write to that folder and review any error shown.
+
+**Verify:** the uploaded file appears and its downloaded content matches.
+Use the [first transfer test](Getting-Started#verify-your-first-file-transfer).
+
+## A saved file is unreadable or contains unexpected characters
+
+**Likely causes:** plain text supplied to a base64 card, double encoding, or
+a filename extension that does not match the content.
+
+1. Confirm **Save File from base64** receives raw base64, not a plain sensor
+   value or a `data:...;base64,` URL.
+2. If the producing app already exports base64, pass that token directly
+   without encoding it again.
+3. For text, encode the UTF-8 bytes. For binary data, preserve the bytes before
+   encoding; treating them as a text response can corrupt the file.
+4. Choose a matching filename extension. Renaming a file does not convert it.
+
+**Verify:** run the [minimal text example](Examples#first-test-without-a-script):
+`MjA=` saved as `temperature.txt` must download as exactly `20`.
+Then test the real payload in the application intended to open it.
+
+For an HTTP `413` error, reduce the export size and identify the action or
+request that fails. Browser uploads are split into parts; this does not
+guarantee identical limits for a large Flow token from another app.
+
+## Saved images overwrite each other or have strange filenames
+
+**Likely causes:** a fixed destination name, incomplete filename, or date
+punctuation rejected by the server's filesystem.
+
+1. Supply the full destination filename, including the appropriate extension.
+2. Use a varying filename when retaining successive files. Fixed names
+   deliberately replace the previous file.
+3. Choose a filesystem-safe date pattern or timestamp; some formats contain
+   slashes or colons. See [BLL coding](BLL-Coding).
+4. If a later card retrieves the saved file, reuse the same resolved filename
+   rather than evaluating a new timestamp.
+
+**Verify:** run two saves at different times, then check that two distinct
+files exist and both open correctly when using the archive pattern.
 
 ## A file URL or download cannot be opened
 
-The device's URL settings determine whether FTP Client uses local HTTP, local
-HTTPS, or Homey cloud HTTPS. Choose a mode that the client opening the URL can
-reach. A local URL is not reachable from outside the local network.
+**Likely causes:** an unreachable local address, expired temporary data, or
+a consumer that does not support the returned URL or file format.
 
-For downloads from the repair view while away from home, select
-**Cloud (SSL)** in the device's download URL setting. If icons fail too,
-change their URL setting to Cloud (SSL). For **Get file URL**, try the
-returned **Cloud URL** token instead of the local **URL**.
+1. Identify the URL's source. For repair downloads, select a device URL mode
+   reachable from the client. For **Get file URL**, use its **URL** or
+   **Cloud URL** token; the device mode does not select these outputs.
+2. Away from home, choose **Cloud (SSL)** for repair downloads or try
+   **Cloud URL** from the Flow card. If repair icons also fail remotely,
+   choose Cloud (SSL) for their setting.
+3. For local HTTPS, check that the Homey local hostname resolves and is
+   reachable on the client's network. DNS-rebinding protection can interfere;
+   follow Homey's local-connection guidance instead of disabling it globally.
+4. Generate a fresh URL or image token and use it promptly. For repair downloads
+   and FTP-file images, increase **Download Time (Seconds)** if needed.
+   For the app-level HTTP image card, adjust **Available duration** instead.
 
-If local HTTPS fails, check that the Homey local hostname resolves correctly
-on the client's network. Router DNS-rebinding protection can interfere;
-follow Homey's local connection guidance rather than disabling protection
-for all domains.
-
-Repair-view file downloads and image tokens generated from FTP files use
-temporary data. If the file is no longer available, download it or generate the
-image token again, or increase **Download Time (Seconds)** in the device
-settings.
+**Verify:** open the fresh link from the network used by the actual consumer,
+then test that consumer. A phone opening the file does not prove that a
+speaker or another device can reach the same address or decode the format.
 
 ## The browser starts in an unexpected folder
 
-The FTP account's home directory is determined by the FTP server. Although the
-device settings include **Work (Default) Directory**, the current app version
-does not apply that setting.
+**Cause:** the FTP server determines the account's starting directory. The
+current app does not apply **Work (Default) Directory**.
+
+1. Check the FTP account's home directory and folder permissions on the server.
+2. Configure the intended starting directory there, or navigate to the folder
+   in the browser and select it explicitly in Flow cards.
+
+**Verify:** reopen **Repair** and confirm that the expected folders are
+accessible. Do not expect changing the unused device setting to alter them.

@@ -7,9 +7,10 @@ actions, generate file URLs, or create and save image tokens.
 | I want to… | Start here |
 | --- | --- |
 | Add a server and open its file browser | [Getting started](Getting-Started) |
+| Check that my first upload and download work | [First file transfer](Getting-Started#verify-your-first-file-transfer) |
 | Configure a connection or its file URLs | [FTP Connection device](FTP-Connection) |
 | Browse, upload, download, or organize files | [Devices](Devices) |
-| Use FTP files in a Flow | [FTP Connection Flowcards](FTP-Connection-Flowcards) |
+| Find the right app or device Flow card | [Flows](Flows) |
 | Save camera snapshots, play audio, or export text | [Examples](Examples) |
 | Fix a connection or file-access problem | [Troubleshooting](Troubleshooting) |
 
@@ -30,6 +31,20 @@ credentials must be available.
 FTP Client depends on the **Better Logic Library** app for resources used by
 the file browser and URL features. Install and enable Better Logic Library on
 Homey as well as FTP Client.
+
+**Recommended first visit:** follow [Getting started](Getting-Started) to
+connect a server and verify a small file transfer. Then try the
+[text-file example](Examples#save-text-or-html-as-a-file) before building
+larger exports or camera workflows.
+
+### Terms used in this manual
+
+- **FTP Connection:** the Homey device storing one server connection.
+- **Repair view:** the device's file-management screen in Homey.
+- **Flow card:** an action you add to a Homey Flow.
+- **Token:** a value passed between cards. An Image token contains an image
+  source; a URL or base64 token is text. Use the type the receiving card expects.
+- **Base64:** an encoding for passing file bytes as text, not encryption.
 
 This manual describes the app's current development version. The available
 settings and Flow cards can change between app versions.

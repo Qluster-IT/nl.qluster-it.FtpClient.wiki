@@ -3,6 +3,15 @@
 An FTP Connection device connects Homey to one FTP server. FTP Client can use
 the connection for its file browser and Flow actions.
 
+**On this page**
+
+- [Pairing](#pairing)
+- [Device settings](#device-settings)
+- [URL modes](#url-modes)
+- [File browser](#file-browser)
+- [Choosing transfer settings](#choosing-transfer-settings)
+- [Connection security](#connection-security)
+
 ## Pairing
 
 FTP Client may list FTP servers discovered on the local network. It also checks
@@ -31,11 +40,14 @@ credentials and security settings there as well.
 
 ### URL modes
 
-| Mode | What it uses | When to choose it |
-| --- | --- | --- |
-| **Local** | HTTP through the Homey's local address. | When the client opening the URL can reach Homey on the local network. |
-| **Local (SSL)** | HTTPS through the Homey's local network address. | When the client can reach Homey locally and requires HTTPS. |
-| **Cloud (SSL)** | HTTPS through the Homey cloud connection. | When the client needs to reach Homey using its cloud connection. |
+- **Local:** HTTP through Homey's local address. Choose it for a client that
+  can reach Homey on the local network. HTTP does not encrypt the transfer.
+- **Local (SSL):** HTTPS through Homey's local hostname. Choose it for local
+  access when HTTPS is needed; the client must be able to resolve and reach
+  that hostname.
+- **Cloud (SSL):** HTTPS through Homey's cloud connection. Choose it for
+  remote access when a local address cannot be reached. It depends on the
+  cloud connection being available.
 
 The three URL settings are independent. For example, you can load picker icons
 locally while downloading files from the repair view using Cloud (SSL).
@@ -64,6 +76,26 @@ the item's controls or press and hold where the Homey interface supports it.
 Folder deletion may delete its contents as well.
 
 See [Getting started](Getting-Started) for screenshots and upload controls.
+
+## Choosing transfer settings
+
+- **Lifetime:** choose **Download Time (Seconds)** long enough for repair
+  downloads or FTP-image consumers to finish. Creating the download/image
+  just before use reduces the need for a long lifetime. The separate
+  [Get file URL](Flow-Actions-Get-file-URL) card uses BLL's URL helper, not
+  this lifetime setting.
+- **Size and frequency:** file downloads are buffered through Homey. Test
+  with small files before large exports or frequent image loops; more or
+  larger simultaneous work needs more memory and transfer time. Browser
+  uploads and base64 Flow tokens follow different request paths, so success
+  in one does not establish a size limit for the other.
+- **Storage:** fixed filenames replace files, while varying filenames grow
+  an archive. For scheduled exports or camera snapshots, choose a retention
+  policy on the server rather than allowing indefinite growth.
+
+These choices are independent of FTP account permissions. First verify
+[a small upload and download](Getting-Started#verify-your-first-file-transfer),
+then change one setting at a time and repeat the relevant test.
 
 ## Connection security
 
