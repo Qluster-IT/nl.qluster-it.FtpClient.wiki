@@ -26,14 +26,12 @@ value to avoid collisions.
 
 ## Human-readable dates
 
-BLL also provides `date(format, date?, locale?, timeZone?)` for formatted dates.
-The [BLL user guide](https://community.homey.app/t/71876/3) explains formatting
-and locale/time-zone behavior.
+For formatted filenames, use BLL's
+[FTP filename examples](https://github.com/Qluster-IT/nl.qluster-it.BetterLogicLibrary/wiki/App-FTP-Client#two-filename-styles-from-the-ftp-topic).
+Its [date reference](https://github.com/Qluster-IT/nl.qluster-it.BetterLogicLibrary/wiki/BLL-Date)
+documents current format codes, locale, and time-zone behavior.
 
-Choose a filesystem-safe format: avoid `/`, `:`, and other characters your
-FTP server or filesystem rejects. A date without a time can cause repeated
-saves on the same day to overwrite each other.
-
-The [FTP Client BLL examples](https://community.homey.app/t/70876/106) show the
-feature in use. Verify the chosen format with your installed BLL version;
-older named date formats may contain punctuation unsuitable for filenames.
+Choose a filesystem-safe pattern and include enough date/time detail to
+distinguish repeated saves. Older named formats in the
+[original forum example](https://community.homey.app/t/70876/106) may produce
+punctuation unsuitable for filenames.

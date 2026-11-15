@@ -75,10 +75,15 @@ If another app returns an export as base64, pass that token directly into
 **Save File from base64**. Set a filename with the extension matching the
 actual export format, such as `.xlsx` for an Excel workbook.
 
-The [Simple Log export example](https://community.homey.app/t/70876/110)
-demonstrates this pattern. Do not base64-encode an already encoded token again.
-If the other app returns binary data, it must first be converted to base64;
-treating raw binary as a text response can corrupt the file.
+For a scheduled Excel export, follow
+[Simple (Sys) Log's FTP walkthrough](https://github.com/Qluster-IT/nl.qluster-it.SimpleSysLog/wiki/Flow-Actions#archive-the-log-to-ftp),
+adapted from the [forum export example](https://community.homey.app/t/70876/110).
+For variable reports, see
+[BLL's variable-export example](https://github.com/Qluster-IT/nl.qluster-it.BetterLogicLibrary/wiki/App-FTP-Client#archive-bll-variables).
+
+Do not base64-encode an already encoded token again. If the other app returns
+binary data, it must first be converted to base64; treating raw binary as a
+text response can corrupt the file.
 
 ## Retrieve an image from an HTTP URL
 
@@ -94,16 +99,12 @@ in Dutch. It shows a 30-second availability period.*
 
 ## Process several FTP images
 
-Use **Get files (JSON)** to obtain a JSON array of paths. With
-[JSON Handler](https://homey.app/a/nl.qluster-it.JsonHandler/), start a loop
-over that collection. For each item:
+Use **Get files (JSON)** to obtain a JSON array of paths, then use JSON Handler
+to process each item. For displaying the images on a virtual camera, follow
+[Device Capabilities' FTP image walkthrough](https://github.com/Qluster-IT/nl.qluster-it.DeviceCapabilities/wiki/AVD-Camera-Fields#example-display-images-from-an-ftp-folder).
+It covers the named loop, per-item image token, and **Set Camera Image** action.
 
-1. Pass the individual file path into **Get an Image Token**.
-2. Pass its Image output to the action that displays, sends, or saves it.
-3. Finish the per-item work before proceeding if the consumer requires
-   sequential processing.
-
-Use image files only for this workflow. Do not pass the entire JSON array as
-one filename or add the selected directory twice to a path that already
-includes it. See the developer's
-[collection-processing example](https://community.homey.app/t/70876/62).
+Use known image files only. Pass each individual path, not the whole JSON
+array, into **Get an Image Token**. Do not add the selected directory again
+when a returned path already includes it. The walkthrough adapts the
+developer's [collection-processing example](https://community.homey.app/t/70876/62).
