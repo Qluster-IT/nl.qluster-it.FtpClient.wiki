@@ -152,8 +152,12 @@ For longer or dynamic content, install
 returns a text token. For example:
 
 ```javascript
-const text = '<!doctype html><html><body><p>Temperature: 20</p></body></html>';
-return Buffer.from(text, 'utf8').toString('base64');
+const text = '<!doctype html>' +
+  '<html><body>' +
+  '<p>Temperature: 20</p>' +
+  '</body></html>';
+return Buffer.from(text, 'utf8')
+  .toString('base64');
 ```
 
 Pass the returned text token to FTP Client's **File** field. Select the
@@ -172,7 +176,8 @@ For a text file containing just a value, encode that value in the same way:
 
 ```javascript
 const value = '20';
-return Buffer.from(value, 'utf8').toString('base64');
+return Buffer.from(value, 'utf8')
+  .toString('base64');
 ```
 
 Use `temperature.txt` as the destination filename. Replace the example value
