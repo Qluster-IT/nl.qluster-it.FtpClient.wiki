@@ -1,7 +1,7 @@
 # FTP Connection actions
 
 [Devices](Devices) / [FTP Connection](FTP-Connection) /
-[Flows](FTP-Connection-Flows) / Actions
+[Flowcards](FTP-Connection-Flowcards) / Actions
 
 These five action cards require an FTP Connection device. Select the connection
 for the server containing the source file or destination directory.

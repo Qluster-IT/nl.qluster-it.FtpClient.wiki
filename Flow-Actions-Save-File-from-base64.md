@@ -1,6 +1,6 @@
 # Save File from base64
 
-[FTP Connection](FTP-Connection) / [Flows](FTP-Connection-Flows) /
+[FTP Connection](FTP-Connection) / [Flowcards](FTP-Connection-Flowcards) /
 [Actions](FTP-Connection-Flow-Actions) / Save File from base64
 
 ## Purpose

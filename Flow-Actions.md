@@ -13,7 +13,7 @@ creates an Image token from an HTTP/HTTPS address, without an FTP connection.
 ## Device-specific actions
 
 The five FTP server actions are documented under
-[FTP Connection > Flows > Actions](FTP-Connection-Flow-Actions).
+[FTP Connection > Flowcards > Actions](FTP-Connection-Flow-Actions).
 
 Each card page explains its arguments, outputs, behavior, limitations, and
 an example. Return to the [Flows index](Flows) for related guides.

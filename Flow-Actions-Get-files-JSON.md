@@ -1,6 +1,6 @@
 # Get files (JSON)
 
-[FTP Connection](FTP-Connection) / [Flows](FTP-Connection-Flows) /
+[FTP Connection](FTP-Connection) / [Flowcards](FTP-Connection-Flowcards) /
 [Actions](FTP-Connection-Flow-Actions) / Get files (JSON)
 
 ## Purpose

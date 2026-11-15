@@ -4,7 +4,7 @@
 - [Getting started](Getting-Started)
 - [Devices](Devices)
   - [FTP Connection](FTP-Connection)
-    - [Flows](FTP-Connection-Flows)
+    - [Flowcards](FTP-Connection-Flowcards)
       - [Actions](FTP-Connection-Flow-Actions)
         - [Get file URL](Flow-Actions-Get-file-URL)
         - [Get files (JSON)](Flow-Actions-Get-files-JSON)
