@@ -5,7 +5,13 @@ from Homey or another app.
 
 ## App flowcards
 
-- [Actions](Flow-Actions) — retrieve an image from an HTTP/HTTPS URL.
+### Actions
+
+These cards are available at app level. See the [Actions index](Flow-Actions).
+
+| Card | Purpose |
+| --- | --- |
+| [Get an Image Token from URL](Flow-Actions-Get-an-Image-Token-from-URL) | Create an Image token from an HTTP/HTTPS image address. |
 
 ## Device flowcards
 
