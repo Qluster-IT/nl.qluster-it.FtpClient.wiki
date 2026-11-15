@@ -133,6 +133,23 @@ Saving a base64 audio file works too: run **Save File from base64** first,
 then **Get file URL** after the upload completes. The save action itself
 does not return a URL.
 
+### Play the file on Homey's own speaker
+
+If your Homey has the local speaker feature, you can use
+[Music Url Converter's setup](https://github.com/Qluster-IT/nl.qluster-it.MusicUrlConverter/wiki/Getting-Started#play-your-first-sound).
+Connect **Get file URL**'s **URL** or **Cloud URL** tag to Music Url Converter's
+**Play URL** action, in its **URL** field. Run the URL card first so playback
+receives the newly created address.
+
+Start with a short MP3 or WAV. Check the converter's
+[accepted response types and size limits](https://github.com/Qluster-IT/nl.qluster-it.MusicUrlConverter/wiki/Formats-and-Limits):
+the file extension alone is not enough, and your Homey must be able to download
+the returned address. Large split MP3 playback can continue after the converter
+card finishes, so do not use that completion as an end-of-track signal.
+
+This connection is also recommended in the
+[community discussion about audio files](https://community.homey.app/t/74911/7).
+
 ## Save text or HTML as a file
 
 **Requires:** a working FTP Connection with write access.
