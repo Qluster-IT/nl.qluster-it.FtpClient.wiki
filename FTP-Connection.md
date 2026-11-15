@@ -1,0 +1,66 @@
+# FTP Connection device
+
+An FTP Connection device connects Homey to one FTP server. FTP Client can use
+the connection for its file browser and Flow actions.
+
+## Pairing
+
+FTP Client may list FTP servers discovered on the local network. It also checks
+for supported local services, including Micro Web Server and HTTP/FTP Server.
+Select the matching server to pair it.
+
+If your server is not discovered, add a custom FTP Connection and enter the
+server's hostname or IP address and port in the device settings. Configure the
+credentials and security settings there as well.
+
+## Device settings
+
+| Setting | Purpose |
+| --- | --- |
+| **IP or hostname** | Address of the FTP server. |
+| **Port** | FTP server port; the default is `21`. |
+| **Username** | Account used to log in. |
+| **Password** | Password for the account. |
+| **Secure** | Connect using FTPS. Enable this if the server requires encrypted FTP. |
+| **Allow incorrect certificate** | Permit a certificate that cannot be validated when using FTPS. This reduces connection security; enable it only for a server you trust. |
+| **Work (Default) Directory** | This setting is currently present in the device settings but is not applied by the app. The FTP account's server-side starting directory determines what the browser shows. |
+| **Download Time (Seconds)** | How long FTP Client keeps temporary data for repair-view file downloads and image tokens made from FTP files. The default is `60` seconds. |
+| **URLs used for icons and images** | Select how the file browser obtains its icons: local HTTP, the Homey local HTTPS address, or the Homey cloud HTTPS address. |
+| **URLs used for downloading files** | Select the URL mode used for file downloads from the repair view. |
+| **URLs used for file URLs** | Select the URL mode used by FTP-file image token generation. |
+
+### URL modes
+
+| Mode | What it uses | When to choose it |
+| --- | --- | --- |
+| **Local** | HTTP through the Homey's local address. | When the client opening the URL can reach Homey on the local network. |
+| **Local (SSL)** | HTTPS through the Homey's local network address. | When the client can reach Homey locally and requires HTTPS. |
+| **Cloud (SSL)** | HTTPS through the Homey cloud connection. | When the client needs to reach Homey using its cloud connection. |
+
+The three URL settings are independent. For example, you can load icons locally
+while returning cloud URLs from a Flow card.
+
+## File browser
+
+The browser is available from the device's **Repair** view in Homey. It can:
+
+- List folders and files, and switch between grid and list views.
+- Create folders and rename, move, and delete files or folders.
+- Upload multiple files to the selected folder.
+- Download a file by opening it or using its download control.
+
+Right-click an item to open its context menu on desktop. On touch devices, use
+the item's controls or press and hold where the Homey interface supports it.
+Folder deletion may delete its contents as well.
+
+## Connection security
+
+Use the server's configured FTP or FTPS mode. If an FTPS connection fails,
+check that **Secure** matches the server configuration. If the server uses a
+self-signed or otherwise untrusted certificate, **Allow incorrect
+certificate** may be required, but it disables certificate validation for that
+connection.
+
+The FTP server must be reachable from Homey. Choosing a local or cloud URL mode
+controls how clients reach files served through Homey; it does not change how
+Homey connects to the FTP server.
