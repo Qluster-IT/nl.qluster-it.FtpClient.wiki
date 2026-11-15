@@ -2,15 +2,20 @@
 
 [Home](Home) / [Flows](Flows) / BLL coding
 
-FTP Client supports Better Logic Library expressions in these text fields:
+**Advanced guide:** you don't need coding to browse files or use the fixed
+filenames in the examples. This page shows how to change filenames or image
+addresses automatically with Better Logic Library (BLL).
+
+An **expression** is a small piece of code that BLL turns into a value, such
+as the current time. FTP Client supports these expressions in the fields below.
 
 - **URL** in **Get an Image Token from URL**.
 - **Path / Filename** in **Get an Image Token**, **Save Image Token**, and
   **Save File from base64**.
 
-The FTP file/directory pickers and the base64 **File** content are not passed
-through the BLL decoder. Use a supported filename field for expressions,
-not the base64 payload field.
+The FTP file/folder selectors and the base64 **File** content do not evaluate
+these expressions. Put filename expressions in a supported filename field,
+not in the **File** field that holds the file contents.
 
 If you are new to BLL expressions, start with
 [BLL's dynamic-text tutorial](https://github.com/Qluster-IT/nl.qluster-it.BetterLogicLibrary/wiki/Getting-Started#try-dynamic-text),
@@ -19,7 +24,7 @@ then apply the same syntax only in FTP Client's supported fields.
 ## Expression syntax
 
 Wrap an expression in `{[ ... ]}`. The surrounding text remains part of the
-value. For example, this filename adds the current millisecond timestamp:
+value. For example, this filename adds the current time as a number:
 
 ```text
 doorbell-{[ Date.now() ]}.jpg
@@ -27,8 +32,9 @@ doorbell-{[ Date.now() ]}.jpg
 
 Use this in **Save Image Token** with your chosen destination directory.
 Unlike a fixed `doorbell.jpg`, it normally produces a different filename for
-each run. For multiple saves in the same millisecond, add another distinguishing
-value to avoid collisions.
+each run. `Date.now()` returns milliseconds since 1 January 1970. If two saves
+happen in the same millisecond (one-thousandth of a second), add another
+distinguishing value so they do not use the same name.
 
 ## Human-readable dates
 

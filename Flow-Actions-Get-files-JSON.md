@@ -5,8 +5,8 @@
 
 ## Purpose
 
-Lists paths from a selected FTP directory so another app or script can process
-them.
+Use this card to get a list of file and folder locations from your FTP server.
+Another app or script can then work through that list.
 
 ## Arguments
 
@@ -17,8 +17,11 @@ them.
 
 ## Output
 
-**Files (JSON)** is a text token containing a JSON array of path strings,
-not file metadata objects. For example:
+**Files (JSON)** is a text token containing the list in **JSON**, a structured
+text format that other apps and scripts can read. Each item is a **path**:
+the folder and filename, such as `photos/front.jpg`.
+
+The list contains paths only, not details such as file sizes or dates. For example:
 
 ```json
 ["photos/front.jpg", "photos/back.jpg"]
@@ -28,19 +31,19 @@ The exact paths depend on the selected directory and the server's listing.
 
 ## Behavior and limitations
 
-The listing is not recursive. The current implementation does not filter
-directories out of this result, so paths can identify folders as well as
-files. It does not provide an image-only filter or metadata indicating which
-entries are images. Validate the entries before using them as image paths.
+The card lists only the selected folder; it does not look inside its subfolders.
+Folders can appear in the result alongside files. There is no image-only
+filter, and the list does not say which items are images. Check the items
+before using them as image paths.
 
-Parse the JSON or loop over its items; do not pass the complete JSON string
-into a filename field.
+Have the receiving app or script read the JSON list and process one item at
+a time. Don't put the whole list into a field that expects one filename.
 
 ## Example
 
 Select a folder of known images and pass **Files (JSON)** to JSON Handler's
 collection loop. Process each image path using
-[Get an Image Token](Flow-Actions-Get-an-Image-Token). Do not prepend the
+[Get an Image Token](Flow-Actions-Get-an-Image-Token). Do not add the
 selected directory again if the returned path already includes it.
 
 See the [multi-image workflow](Examples#process-several-ftp-images) and the

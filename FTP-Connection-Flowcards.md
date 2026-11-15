@@ -2,8 +2,8 @@
 
 [Devices](Devices) / [FTP Connection](FTP-Connection) / Flowcards
 
-The FTP Connection device provides five action cards. Start your Flow with a
-trigger from Homey or another app.
+These five action cards help you work with files on your FTP server. Choose
+the action you need, then start your Flow with a trigger from Homey or another app.
 
 - [Actions](FTP-Connection-Flow-Actions) - list files, retrieve URLs and images,
   and upload data or image tokens.
@@ -11,7 +11,7 @@ trigger from Homey or another app.
 - [BLL coding](BLL-Coding) - dynamic filenames in supported fields.
 
 Choose the FTP Connection device for the server you want each action to use.
-Connect dependent actions in sequence so an upload finishes before a later
-action retrieves the same file.
+Connect the actions in order so an upload finishes before the next action
+opens the same file.
 
 For the app-level HTTP/HTTPS image action, see the [main Flows index](Flows).

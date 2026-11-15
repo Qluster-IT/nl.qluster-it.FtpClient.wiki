@@ -5,8 +5,10 @@
 
 ## Purpose
 
-Decodes base64 data and uploads the resulting bytes to an FTP server. Use it
-for text, HTML, exported documents, audio, or other encoded files.
+Use this card to save a file supplied as **base64**: file contents represented
+as encoded text that another app can pass along. The card turns that text
+back into a file and uploads it to your FTP server. You can use it for text,
+HTML, exported documents, audio, or other encoded files.
 
 ## Arguments
 
@@ -24,12 +26,12 @@ This card returns no Flow tokens. It completes after the upload; use
 
 ## Behavior and limitations
 
-The parent directory is created if needed, subject to the account's server
-permissions. The destination must include a filename. Reusing a filename
-replaces the existing file; the action does not append content.
+The app creates the containing folder if needed, provided your FTP account
+is allowed to create it. Include a filename, not just a folder. Reusing a
+filename replaces the existing file; this action does not add content to its end.
 
 Use raw base64, not a `data:...;base64,` URL. Do not encode already encoded
-data again. The **File** content is not BLL-decoded; only the filename/path is.
+data again. BLL expressions work in the filename/path, not in the **File** contents.
 Changing the filename's extension does not convert the underlying format.
 
 ## Example

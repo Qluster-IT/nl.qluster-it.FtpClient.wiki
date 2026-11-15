@@ -5,7 +5,8 @@
 
 ## Purpose
 
-Downloads an FTP image and returns an Image token for another Flow action.
+Use this card to pass a picture from your FTP server to another Flow action,
+such as a notification or an image display.
 
 ## Arguments
 
@@ -17,7 +18,8 @@ Downloads an FTP image and returns an Image token for another Flow action.
 
 ## Output
 
-**Image** is an image token for actions that accept images, not a text URL.
+The **Image** token lets the next action use the picture. Connect it to an
+action that accepts images, not to a field expecting a text link.
 
 ## Behavior and limitations
 
@@ -30,7 +32,7 @@ returned entry. This is not a reliable way to choose the latest image or to
 filter out non-images. Select a specific known image for predictable results.
 
 Temporary FTP-file image data uses the device's **Download Time (Seconds)**
-setting. Choose a duration long enough for the consumer, and generate the
+setting. Choose a duration long enough for the next action to finish, and generate the
 image again if its temporary data is no longer available.
 
 ## Example

@@ -5,7 +5,8 @@
 
 ## Purpose
 
-Uploads the bytes of an Image token, such as a camera snapshot, to an FTP server.
+Use this card to save a picture, such as a camera snapshot, to your FTP server.
+Pass the camera's Image token into the card rather than a text link to the image.
 
 ## Arguments
 
@@ -28,15 +29,15 @@ The destination must include a filename; the app does not automatically use
 the Image token's name. The parent directory is created if needed, subject
 to server permissions. Reusing a fixed filename replaces the previous image.
 
-Use an extension matching the supplied image. The action saves the stream's
-bytes; changing the filename does not convert the image format.
-The source token must still be available when the action reads its stream.
+Use a filename extension that matches the supplied image. The card saves the
+image exactly as provided; changing the filename does not convert its format.
+Keep the source Image token available until the save finishes.
 
 ## Example
 
 > [!WARNING]
 > Saves replace a file when the destination path already exists. Use a test
-> folder and check the resolved filename before saving important images.
+> folder and check the final filename before saving important images.
 
 Supply a camera's Image token, select the destination folder, and use
 `doorbell-{[ Date.now() ]}.jpg` as the filename to retain successive snapshots.

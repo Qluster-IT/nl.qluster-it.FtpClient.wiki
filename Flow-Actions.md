@@ -1,6 +1,9 @@
 # Flow actions
 
-This page indexes FTP Client's app-level action.
+[Flows](Flows) / Actions
+
+Use this action when you already have an image's web address and want to pass
+the picture to another Flow card. You don't need an FTP Connection for it.
 
 For complete workflows, see [Examples](Examples). See [BLL coding](BLL-Coding)
 for expressions in supported URL and filename fields.

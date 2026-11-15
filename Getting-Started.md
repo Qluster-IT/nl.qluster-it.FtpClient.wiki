@@ -2,6 +2,9 @@
 
 [Home](Home) / Getting started
 
+Let's connect your server and check that you can upload and download a small
+file. You don't need to create a Flow for this first test.
+
 **On this page**
 
 - [Requirements](#requirements)
@@ -21,11 +24,14 @@
   [Better Logic Library](https://homey.app/a/net.i-dev.betterlogic/) installed
   and running on Homey. Better Logic Library supplies resources used by the
   file browser and URL features.
-- The server's hostname or IP address, port, and login details.
+- The server's address, port, username, and password. The address can be its
+  network name (**hostname**) or a numeric **IP address**. The **port** is the
+  connection number used by the FTP server, often `21`. You can find these
+  details in the server's settings.
 - An FTP account with access to the intended folder. Uploads, renames, moves,
   and deletions also require the corresponding server permissions.
 
-Use your own server address and credentials. Filenames such as
+Use your own server address and login details. Filenames such as
 `ftpclient-test.txt` below are sample names; choose an unused test location
 so you do not replace an existing file.
 
@@ -39,9 +45,10 @@ so you do not replace an existing file.
    address and port in the device settings after pairing.
 4. Enter the username and password required by the server. For anonymous FTP,
    use the credentials expected by that server.
-5. If the server requires FTPS, enable **Secure**. Only enable **Allow
-   incorrect certificate** when you trust the server and its certificate cannot
-   be validated.
+5. If the server requires **FTPS** (FTP with an encrypted connection), enable
+   **Secure**. If Homey cannot check the server's certificate, read
+   [connection security](FTP-Connection#connection-security) before changing
+   **Allow incorrect certificate**.
 6. Save the settings and open the device's **Repair** view to browse its files.
 
 The default FTP port is **21**. Your server may use a different port; use the
@@ -54,8 +61,8 @@ follow [connection troubleshooting](Troubleshooting#the-device-cannot-connect).
 
 ## Verify your first file transfer
 
-Do this before building a larger Flow. It verifies the connection, write
-permissions, and download access using a harmless text file.
+This small test checks that Homey can connect, save a file, and download it
+again. Use an unused test filename so you don't replace anything important.
 
 1. Create a small text file named `ftpclient-test.txt` on your computer or
    phone, containing `FTP Client test`.
@@ -66,8 +73,8 @@ permissions, and download access using a harmless text file.
 5. Download `ftpclient-test.txt` using its download control and open it.
 
 **Expected result:** the uploaded file appears in the chosen folder and the
-downloaded copy contains exactly `FTP Client test`. This confirms a basic
-round trip, not every possible file size or format.
+downloaded copy contains exactly `FTP Client test`. You now know that a small
+upload and download work; test larger files separately.
 
 If the upload fails, check
 [upload troubleshooting](Troubleshooting#upload-selection-has-no-confirmation-button).
@@ -78,7 +85,7 @@ Delete only the test file when finished.
 ## Browse and manage files
 
 Open the FTP Connection device's **Repair** view. The browser starts at the
-directory the FTP server exposes to the account.
+folder that the FTP server makes available to your account.
 
 > [!WARNING]
 > Deleting a file or folder can permanently remove its contents. Check the
@@ -107,8 +114,9 @@ folder to check the result.
 
 ## Use the Flow cards
 
-FTP Client's action cards can create temporary URLs, list files, create image
-tokens, and save data to an FTP server. See [Flows](Flows) for app-level cards
+Once the file transfer works, you can let Flows do the work for you. FTP Client's
+action cards can create temporary file links, list files, pass images to another
+card, and save files to the server. See [Flows](Flows) for app-level cards
 and [FTP Connection Flowcards](FTP-Connection-Flowcards) for device-specific cards,
 with arguments, outputs, and examples on each card's page.
 
@@ -147,12 +155,17 @@ current Homey compatibility before installing it.
 
 ## Connect a NAS or another FTP server
 
+A **NAS** is a network storage device. You can connect it just like another
+FTP server once its FTP service is enabled.
+
 Enable FTP or FTPS on the server and give the account permission to access the
 intended folders. Enter only the hostname or IP address in **IP or hostname**,
 not a URL or a directory such as `192.0.2.10/photos`.
 
-For Synology discovery, the community topic recommends enabling Bonjour
-(mDNS) under **File Services → Advanced**; the exact menu depends on DSM.
+For automatic discovery on a Synology NAS, the community topic recommends
+enabling **Bonjour (mDNS)** under **File Services → Advanced**. This lets
+devices find the service on your network. The exact menu depends on **DSM**,
+Synology's management software.
 If discovery is unavailable, a custom connection works without it.
 
 **FTPS and SFTP are different protocols.** FTP Client supports FTP and FTPS,

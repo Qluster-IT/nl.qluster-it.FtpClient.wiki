@@ -1,7 +1,10 @@
 # Troubleshooting
 
-Find the symptom below, work through the checks in order, and verify the result
-before continuing your Flow. Use the
+[Home](Home) / Troubleshooting
+
+Something not working as expected? Find your problem below and try the checks
+in order. After each change, check whether it helped before changing something
+else. Use the
 [small-file transfer test](Getting-Started#verify-your-first-file-transfer)
 to separate a basic FTP problem from an integration problem.
 
@@ -18,13 +21,13 @@ to separate a basic FTP problem from an integration problem.
 
 ## The FTP server is not listed during pairing
 
-**Likely cause:** the server is not advertising FTP on the local network or
-Homey cannot discover the advertisement.
+**Likely cause:** the server is not announcing its FTP service on your network,
+or Homey cannot find that announcement.
 
 1. Confirm the FTP service is running and accessible on the intended network.
 2. For Synology, check whether Bonjour/mDNS is enabled in DSM's File Services.
 3. If discovery remains unavailable, add a custom FTP Connection and enter
-   the server's hostname/IP address, port, and credentials.
+   the server's hostname/IP address, port, username, and password.
 
 **Verify:** open the paired device's **Repair** view and check that a directory
 listing loads. An empty directory is a valid listing; pairing alone does not
@@ -32,13 +35,13 @@ prove that the connection works.
 
 ## The device cannot connect
 
-**Likely causes:** an incorrect address, port, credentials, protocol, or
+**Likely causes:** an incorrect address, port, login details, connection type, or
 certificate configuration.
 
 1. Check the hostname/IP address and port. Enter a hostname or IP, not a full
    URL or a folder path.
 2. Verify the username and password against the FTP server. A successful login
-   from your computer helps confirm the credentials, but Homey must also be
+   from your computer helps confirm the login details, but Homey must also be
    able to reach the server from its own network.
 3. Check whether the service expects plain FTP or FTPS, then set **Secure**
    accordingly. **Secure** means FTPS, not SSH-based SFTP.
@@ -56,7 +59,8 @@ download a small test file; listing permission and write permission can differ.
 
 ## The file browser does not load
 
-**Likely causes:** missing BLL resources or a connection failure.
+**Likely causes:** Better Logic Library is not available, or the FTP connection
+has failed.
 
 1. Confirm Better Logic Library is installed and running on Homey.
 2. Close and reopen the repair view after enabling it.
@@ -94,7 +98,7 @@ a filename extension that does not match the content.
 
 **Verify:** run the [minimal text example](Examples#first-test-without-a-script):
 `MjA=` saved as `temperature.txt` must download as exactly `20`.
-Then test the real payload in the application intended to open it.
+Then try your own file in the app you want to use to open it.
 
 For an HTTP `413` error, reduce the export size and identify the action or
 request that fails. Browser uploads are split into parts; this does not
@@ -118,24 +122,25 @@ files exist and both open correctly when using the archive pattern.
 
 ## A file URL or download cannot be opened
 
-**Likely causes:** an unreachable local address, expired temporary data, or
-a consumer that does not support the returned URL or file format.
+**Likely causes:** the device opening the link cannot reach Homey, the temporary
+file is no longer available, or the receiving app cannot use that link or format.
 
 1. Identify the URL's source. For repair downloads, select a device URL mode
-   reachable from the client. For **Get file URL**, use its **URL** or
+   reachable from the device opening the link. For **Get file URL**, use its **URL** or
    **Cloud URL** token; the device mode does not select these outputs.
 2. Away from home, choose **Cloud (SSL)** for repair downloads or try
    **Cloud URL** from the Flow card. If repair icons also fail remotely,
    choose Cloud (SSL) for their setting.
-3. For local HTTPS, check that the Homey local hostname resolves and is
-   reachable on the client's network. DNS-rebinding protection can interfere;
-   follow Homey's local-connection guidance instead of disabling it globally.
+3. **Advanced network check:** for local HTTPS, check that the device can find
+   and connect to Homey using its local network name. Your router's
+   **DNS-rebinding protection** may block this connection. Follow Homey's
+   local-connection guidance rather than turning that protection off globally.
 4. Generate a fresh URL or image token and use it promptly. For repair downloads
    and FTP-file images, increase **Download Time (Seconds)** if needed.
    For the app-level HTTP image card, adjust **Available duration** instead.
 
-**Verify:** open the fresh link from the network used by the actual consumer,
-then test that consumer. A phone opening the file does not prove that a
+**Verify:** open the fresh link on the network used by your speaker, device,
+or receiving app, then test it there. A phone opening the file does not prove that a
 speaker or another device can reach the same address or decode the format.
 
 ## The browser starts in an unexpected folder

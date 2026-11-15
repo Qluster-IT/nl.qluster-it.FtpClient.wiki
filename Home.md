@@ -1,8 +1,9 @@
 # FTP Client manual
 
-FTP Client connects Homey to FTP servers so you can browse and manage their files
-from the Homey app or web app. Use Flow cards to pass files to other Homey
-actions, generate file URLs, or create and save image tokens.
+With FTP Client, you can browse and manage files on an FTP server from Homey.
+You can also use Flows to save camera pictures, open files through a link, or
+send images to another app. Start with a small file transfer, then try a Flow
+when you're ready.
 
 | I want to… | Start here |
 | --- | --- |
@@ -24,12 +25,14 @@ actions, generate file URLs, or create and save image tokens.
 
 ## Before you start
 
-FTP Client is for a **local Homey** and requires a server that Homey can reach
-over the network. The FTP server must be running and its address, port, and
-credentials must be available.
+You'll need a **local Homey** and an **FTP server**: a computer, network storage
+device, or server app that lets you send and receive files over a network.
+The server must be running, and Homey must be able to connect to it. Have its
+address, port, username, and password ready; [Getting started](Getting-Started)
+explains where to enter them.
 
-FTP Client depends on the **Better Logic Library** app for resources used by
-the file browser and URL features.
+You'll also need **Better Logic Library**. FTP Client uses this app to load
+parts of its file browser and provide file links.
 [Install Better Logic Library](https://homey.app/a/net.i-dev.betterlogic/)
 and enable it on Homey as well as FTP Client.
 
@@ -40,12 +43,16 @@ larger exports or camera workflows.
 
 ### Terms used in this manual
 
-- **FTP Connection:** the Homey device storing one server connection.
+- **FTP Connection:** a Homey device that remembers how to connect to one server.
 - **Repair view:** the device's file-management screen in Homey.
 - **Flow card:** an action you add to a Homey Flow.
-- **Token:** a value passed between cards. An Image token contains an image
-  source; a URL or base64 token is text. Use the type the receiving card expects.
-- **Base64:** an encoding for passing file bytes as text, not encryption.
+- **Token:** a value you can pass from one Flow card to another, such as a
+  file link or an image. An **Image token** lets the next card use a picture;
+  it is not a text link.
+- **URL:** an address or link you can open to access a file or image.
+- **Base64:** a way to represent file contents as text so another app can pass
+  them along. It does not encrypt or protect the file.
+- **NAS:** a network storage device, often used to keep shared files or backups.
 
 This manual describes the app's current development version. The available
 settings and Flow cards can change between app versions.

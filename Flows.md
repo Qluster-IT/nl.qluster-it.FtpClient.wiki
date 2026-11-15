@@ -1,13 +1,22 @@
 # Flows
 
-FTP Client provides six **action** cards. Start your Flow with a trigger
-from Homey or another app.
+[Home](Home) / Flows
+
+Choose the card below that matches what you'd like your Flow to do. FTP Client
+provides six **action** cards: these are the steps that carry out the work.
+Start your Flow with a **trigger** from Homey or another app, such as a
+doorbell press.
+
+Each card's page explains which fields to fill in and which values you can
+pass to the next action. These values are called **tokens**; an Image token
+passes a picture, while a text token can hold a file link or encoded file contents.
 
 ## App flowcards
 
 ### Actions
 
-These cards are available at app level. See the [Actions index](Flow-Actions).
+You can use this card without adding an FTP Connection device.
+See the [Actions index](Flow-Actions).
 
 | Card | Purpose |
 | --- | --- |
@@ -26,7 +35,7 @@ Flowcard overview.
 | Card | Purpose |
 | --- | --- |
 | [Get file URL](Flow-Actions-Get-file-URL) | Download a file and return local and cloud URL tokens. |
-| [Get files (JSON)](Flow-Actions-Get-files-JSON) | List directory paths as a JSON text token. |
+| [Get files (JSON)](Flow-Actions-Get-files-JSON) | Get a list of file and folder locations for another app. |
 | [Get an Image Token](Flow-Actions-Get-an-Image-Token) | Retrieve an FTP image for another Flow action. |
 | [Save File from base64](Flow-Actions-Save-File-from-base64) | Decode base64 data and upload the resulting file. |
 | [Save Image Token](Flow-Actions-Save-Image-Token) | Upload an image supplied by another card or app. |
@@ -36,6 +45,6 @@ Flowcard overview.
 - [Examples](Examples) — camera snapshots, media playback, and file exports.
 - [BLL coding](BLL-Coding) — dynamic filenames and supported expression fields.
 
-Cards returning image or text tokens can pass those outputs to subsequent
-actions in Advanced Flow. Connect the actions in sequence when a later card
-depends on an earlier upload or download finishing.
+In Advanced Flow, connect the cards in the order they need to run. If one card
+uploads a file and another opens it, let the upload finish before the next
+card starts.

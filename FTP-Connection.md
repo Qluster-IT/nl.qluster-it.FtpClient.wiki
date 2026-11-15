@@ -2,8 +2,9 @@
 
 [Devices](Devices) / FTP Connection
 
-An FTP Connection device connects Homey to one FTP server. FTP Client can use
-the connection for its file browser and Flow actions.
+Think of an FTP Connection as your saved connection to one server. It keeps
+the address and login details in Homey, so you can browse files or use that
+server in a Flow without entering them each time.
 
 **On this page**
 
@@ -17,20 +18,26 @@ the connection for its file browser and Flow actions.
 
 ## Pairing
 
+Pairing means adding the connection as a device in Homey. If this is your first
+connection, follow the steps in [Getting started](Getting-Started#add-an-ftp-connection).
+
 FTP Client may list FTP servers discovered on the local network. It also checks
 for supported local services, including Micro Web Server and HTTP/FTP Server.
 Select the matching server to pair it.
 
 If your server is not discovered, add a custom FTP Connection and enter the
 server's hostname or IP address and port in the device settings. Configure the
-credentials and security settings there as well.
+username, password, and security settings there as well.
 
 ## Device settings
 
+Open the device settings for your FTP Connection in Homey to change these
+options. Save your changes, then reopen **Repair** to check the connection.
+
 | Setting | Purpose |
 | --- | --- |
-| **IP or hostname** | Address of the FTP server. |
-| **Port** | FTP server port; the default is `21`. |
+| **IP or hostname** | The server's numeric network address or network name. Enter the address only, without a folder or `ftp://`. |
+| **Port** | The connection number used by the FTP server; the default is `21`. |
 | **Username** | Account used to log in. |
 | **Password** | Password for the account. |
 | **Secure** | Connect using FTPS. Enable this if the server requires encrypted FTP. |
@@ -43,11 +50,15 @@ credentials and security settings there as well.
 
 ### URL modes
 
+These options choose how your browser, device, or app reaches files through
+Homey. **HTTP** uses an unencrypted connection; **HTTPS** uses an encrypted
+one. The settings label calls the encrypted options **SSL**.
+
 - **Local:** HTTP through Homey's local address. Choose it for a client that
   can reach Homey on the local network. HTTP does not encrypt the transfer.
 - **Local (SSL):** HTTPS through Homey's local hostname. Choose it for local
-  access when HTTPS is needed; the client must be able to resolve and reach
-  that hostname.
+  access when HTTPS is needed; the device opening the link must be able to
+  find and connect to Homey using that network name.
 - **Cloud (SSL):** HTTPS through Homey's cloud connection. Choose it for
   remote access when a local address cannot be reached. It depends on the
   cloud connection being available.
@@ -82,25 +93,30 @@ See [Getting started](Getting-Started) for screenshots and upload controls.
 
 ## Choosing transfer settings
 
-- **Lifetime:** choose **Download Time (Seconds)** long enough for repair
-  downloads or FTP-image consumers to finish. Creating the download/image
-  just before use reduces the need for a long lifetime. The separate
+- **How long files remain available:** choose **Download Time (Seconds)** long
+  enough for a repair-view download or the next image action to finish. Create
+  the download or image just before you need it. The separate
   [Get file URL](Flow-Actions-Get-file-URL) card uses BLL's URL helper, not
   this lifetime setting.
-- **Size and frequency:** file downloads are buffered through Homey. Test
+- **Size and frequency:** Homey holds downloaded file data in memory. Test
   with small files before large exports or frequent image loops; more or
   larger simultaneous work needs more memory and transfer time. Browser
-  uploads and base64 Flow tokens follow different request paths, so success
-  in one does not establish a size limit for the other.
+  uploads and base64 Flow tokens are handled differently, so a successful
+  browser upload does not tell you how large a Flow upload can be.
 - **Storage:** fixed filenames replace files, while varying filenames grow
   an archive. For scheduled exports or camera snapshots, choose a retention
-  policy on the server rather than allowing indefinite growth.
+  policy on the server: decide how long to keep old files and when to delete
+  them, so the archive does not fill your storage.
 
 These choices are independent of FTP account permissions. First verify
 [a small upload and download](Getting-Started#verify-your-first-file-transfer),
 then change one setting at a time and repeat the relevant test.
 
 ## Connection security
+
+A **server certificate** helps Homey check the server's identity when using
+FTPS. If that check fails, first check the address and certificate rather
+than turning the check off.
 
 > [!WARNING]
 > **Allow incorrect certificate** disables certificate validation. Prefer a

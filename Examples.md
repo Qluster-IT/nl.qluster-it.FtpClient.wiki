@@ -2,10 +2,14 @@
 
 [Home](Home) / Examples
 
+Choose the example that matches what you'd like to do. Start with the small
+test, check the result, and then adapt it to your own files or devices.
+The [text-file example](#first-test-without-a-script) is a useful first Flow.
+
 These workflows build on examples discussed in the
 [FTP Client community topic](https://community.homey.app/t/70876), with details
 checked against the current app. Other apps supply the triggers and consuming
-actions; their exact card names can vary.
+actions that use the file or image; their exact card names can vary.
 
 **On this page**
 
@@ -40,6 +44,9 @@ Use a writable test folder and sample files that you can safely replace.
 - Check the expected result after each step before adding schedules or loops.
 
 ## Save a camera snapshot to a NAS
+
+A **NAS** is a network storage device. In this example, you'll save a picture
+from your camera to a folder on it.
 
 **Requires:** a working FTP Connection and a camera app that supplies an
 Image token. This example assumes a JPEG snapshot; adapt the extension if
@@ -91,7 +98,7 @@ file, calculate the filename once and reuse its value; evaluating the
 timestamp again selects a different name.
 
 A fixed name keeps one current image; varying names build an archive and
-need a server-side retention policy. Avoid storing camera images longer than
+need a plan for deleting old files on the server. Avoid storing camera images longer than
 needed, and restrict access to the archive.
 
 See the [snapshot-saving discussion](https://community.homey.app/t/70876/93)
@@ -193,6 +200,9 @@ See the [community HTML example](https://community.homey.app/t/70876/144).
 **Requires:** an export-producing app and a working FTP Connection with write
 access. Use the producer's base64 export format.
 
+An **export** is a file containing data from another app, such as a log or a
+list of variables. Here, the other app prepares the file and FTP Client saves it.
+
 If another app returns an export as base64, pass that token directly into
 **Save File from base64**. Set a filename with the extension matching the
 actual export format, such as `.xlsx` for an Excel workbook.
@@ -249,6 +259,11 @@ uses 30 seconds; the test above uses 60 seconds.*
 
 ## Process several FTP images
 
+**Advanced example:** a **loop** repeats the same steps for each item in a
+list. Here, JSON Handler reads the list of image paths and processes them
+one at a time. An **AVD** is an Advanced Virtual Device created with Device
+Capabilities; its camera field can show an image.
+
 **Requires:** a working FTP Connection, a folder containing known image files,
 and JSON Handler. The linked AVD example also requires Device Capabilities
 and Advanced Flow.
@@ -275,10 +290,10 @@ developer's [collection-processing example](https://community.homey.app/t/70876/
 
 ## Handle errors and execution order
 
-In Advanced Flow, connect an action's successful completion to the dependent
-action. For example, an upload must finish before **Get file URL** retrieves
-the same file. Merely placing cards next to one another does not establish
-that dependency.
+In Advanced Flow, connect the successful output of one action to the next
+action that needs its result. For example, let the upload finish before running
+**Get file URL** for that file. Placing cards next to each other without
+connecting them does not make one wait for the other.
 
 Connect relevant error outputs to a notification or logging action that
 identifies the failed operation. Do not start the normal consuming action

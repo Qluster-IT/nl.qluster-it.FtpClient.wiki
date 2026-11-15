@@ -4,28 +4,31 @@
 
 ## Purpose
 
-Creates an Image token from an HTTP or HTTPS image address. This app-level
-card does not require an FTP Connection device.
+Use this card when you have a picture's web address and want to pass the image
+to another Flow action. It accepts HTTP or HTTPS image links and does not
+require an FTP Connection device.
 
 ## Arguments
 
 | Argument | Description |
 | --- | --- |
 | **URL** | Direct HTTP/HTTPS address of the image. Supports [BLL expressions](BLL-Coding). |
-| **Available duration** | Seconds to keep the token registered. Default: `60`; minimum: `0`. Use `0` to keep it until FTP Client restarts. |
+| **Available duration** | How many seconds to keep the Image token available. Default: `60`; minimum: `0`. Use `0` to keep it until FTP Client restarts. |
 
 ## Output
 
-**Image** is an image token, not a text URL. Pass it to a subsequent action
-that accepts images.
+The **Image** token lets the next action use the picture. Pass it to an action
+that accepts images, not to a field expecting a text link.
 
 ## Behavior and limitations
 
-The image is fetched when its stream is requested by a consumer. The source
-must remain reachable when that happens. Use a direct image address, not a
-webpage containing an image; the current URL helper does not follow redirects.
+Homey reads the picture when the next action uses the Image token, not when
+this card first runs. The image address must still be available at that time.
+Use a link to the image itself, not a web page containing it. The URL helper
+does not follow redirects; if an address sends you to a different address,
+use the final direct image link.
 
-Set the duration long enough for the consuming action to finish. A value of
+Set the duration long enough for the next action to finish. A value of
 `0` does not preserve the token across an app restart.
 
 ## Example

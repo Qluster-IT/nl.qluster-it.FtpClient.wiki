@@ -5,8 +5,8 @@
 
 ## Purpose
 
-Downloads a selected FTP file and makes it available through Homey, returning
-addresses that another device or service can open.
+Use this card to get a link to a file on your FTP server. It downloads the file
+through Homey and gives you addresses that another device or app can open.
 
 ## Arguments
 
@@ -19,8 +19,8 @@ addresses that another device or service can open.
 
 | Token | Type | Use |
 | --- | --- | --- |
-| **URL** | Text | Local address, for a consumer that can reach Homey on the local network. |
-| **Cloud URL** | Text | Cloud address, for a consumer that needs remote access. |
+| **URL** | Text | Local link, for a device or app that can reach Homey on your home network. |
+| **Cloud URL** | Text | Cloud link, for a device or app that needs access from outside your home network. |
 
 ## Behavior and limitations
 
@@ -30,7 +30,7 @@ download links, not the server's original FTP address.
 Better Logic Library provides these links. The device's **Download Time
 (Seconds)** and URL mode settings do not directly configure this card's
 outputs. Do not assume they have the same lifetime as repair-view downloads.
-Generate links just before use rather than treating them as permanent hosting.
+Create a fresh link just before you need it; don't use it as a permanent file address.
 
 The receiving service must support the file format and be able to reach the
 chosen address. Treat a cloud download URL as a shareable link to the file;
