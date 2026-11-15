@@ -29,13 +29,44 @@ port configured on that server.
 
 FTP Client can connect to the FTP server provided by the Micro Web Server app:
 
-1. Install Micro Web Server on Homey.
+1. Install [Micro Web Server](https://homey.app/a/com.sdn.webserver/) on Homey.
 2. In Micro Web Server's settings, enable its FTP server and enable autostart.
 3. Add an **FTP Connection** in FTP Client and select **Micro Web Server** when
    it appears in the discovered-device list.
 4. Open the device's **Repair** view to manage files stored on Homey.
 
 FTP Client checks for this local service on port `5081`.
+
+Micro Web Server's HTTP hosting is for your local network. Do not expose it
+to the internet by forwarding ports just to use FTP Client. See its
+[App Store guide](https://homey.app/a/com.sdn.webserver/) for the server's
+setup and limitations.
+
+## Use HTTP/FTP Server on Homey
+
+An alternative is [HTTP/FTP Server](https://homey.app/a/net.weejewel.ftpserver/),
+which offers separate users and a home directory for each account:
+
+1. Install it and open its app configuration to create an FTP user.
+2. Add an FTP Connection and select **HTTP/FTP Server**.
+3. Enter the user's credentials when prompted.
+4. Open **Repair** to browse the files accessible to that account.
+
+FTP Client checks for this server on port `2100`. Check the server app's
+current Homey compatibility before installing it.
+
+## Connect a NAS or another FTP server
+
+Enable FTP or FTPS on the server and give the account permission to access the
+intended folders. Enter only the hostname or IP address in **IP or hostname**,
+not a URL or a directory such as `192.0.2.10/photos`.
+
+For Synology discovery, the community topic recommends enabling Bonjour
+(mDNS) under **File Services → Advanced**; the exact menu depends on DSM.
+If discovery is unavailable, a custom connection works without it.
+
+**FTPS and SFTP are different protocols.** FTP Client supports FTP and FTPS,
+not SSH-based SFTP. Enabling **Secure** does not make an SFTP server compatible.
 
 ## Browse and manage files
 
@@ -53,8 +84,21 @@ directory the FTP server exposes to the account.
 Deleting a folder can remove its contents. Confirm the deletion carefully; it
 cannot be undone from FTP Client.
 
+![Folder context menu with Delete, Rename, New, and Upload file(s) controls](images/folder-context-menu.png)
+
+*Developer's [original context-menu screenshot](https://community.homey.app/t/70876/11).
+Right-click or long-press within a folder to access its upload command,
+including when the folder is empty.*
+
+Selecting files in the upload picker starts the upload; there is no separate
+confirmation button. Wait for the operation to complete, then refresh the
+folder to check the result.
+
 ## Use the Flow cards
 
 FTP Client's action cards can create temporary URLs, list files, create image
 tokens, and save data to an FTP server. See [Flow actions](Flow-Actions) for
 arguments, outputs, and examples.
+
+For complete workflows, see [Examples](Examples) and
+[BLL coding](BLL-Coding).

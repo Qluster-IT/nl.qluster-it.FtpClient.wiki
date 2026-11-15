@@ -37,8 +37,14 @@ credentials and security settings there as well.
 | **Local (SSL)** | HTTPS through the Homey's local network address. | When the client can reach Homey locally and requires HTTPS. |
 | **Cloud (SSL)** | HTTPS through the Homey cloud connection. | When the client needs to reach Homey using its cloud connection. |
 
-The three URL settings are independent. For example, you can load icons locally
-while returning cloud URLs from a Flow card.
+The three URL settings are independent. For example, you can load picker icons
+locally while downloading files from the repair view using Cloud (SSL).
+They do not select the output of **Get file URL**, which returns separate
+**URL** and **Cloud URL** tokens.
+
+When using the repair view away from home, choose **Cloud (SSL)** for file
+downloads. If icons also fail to load remotely, use Cloud (SSL) for icons too.
+Local HTTPS still requires access to your home network.
 
 ## File browser
 
@@ -53,6 +59,8 @@ Right-click an item to open its context menu on desktop. On touch devices, use
 the item's controls or press and hold where the Homey interface supports it.
 Folder deletion may delete its contents as well.
 
+See [Getting started](Getting-Started) for screenshots and upload controls.
+
 ## Connection security
 
 Use the server's configured FTP or FTPS mode. If an FTPS connection fails,
@@ -64,3 +72,8 @@ connection.
 The FTP server must be reachable from Homey. Choosing a local or cloud URL mode
 controls how clients reach files served through Homey; it does not change how
 Homey connects to the FTP server.
+
+FTP Client uses FTP or FTPS, not SFTP over SSH. Plain FTP sends credentials
+and data without encryption; prefer FTPS, especially for internet-hosted servers.
+Use a hostname matching the server's certificate and a valid certificate where
+possible, rather than disabling certificate validation.

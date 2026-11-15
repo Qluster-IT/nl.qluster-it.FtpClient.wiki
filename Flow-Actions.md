@@ -3,6 +3,9 @@
 FTP Client provides action cards only; it has no Flow trigger or condition
 cards.
 
+For complete workflows, see [Examples](Examples). See [BLL coding](BLL-Coding)
+for expressions in supported URL and filename fields.
+
 ## Get an Image Token from URL
 
 Fetches an image from an HTTP or HTTPS URL and returns it as an **Image** token.
@@ -26,8 +29,12 @@ device that will consume it.
 
 Lists files in a selected directory on an FTP Connection and returns them in
 the **Files (JSON)** string token. The result is a JSON array of file paths,
-not file objects; directories are not included and the listing is not
-recursive.
+not file objects. The listing is not recursive.
+
+The picker can also return folder navigation entries; the current
+implementation does not explicitly filter every directory entry from the
+result. If you are processing images, check each returned path rather than
+assuming it identifies an image file.
 
 For example, the output may look like:
 
@@ -58,11 +65,14 @@ FTP Connection.
 Choose a destination directory and provide the destination filename in
 **Path**. Alternatively, enter a full FTP path, including the filename, in
 **Path**. The parent directory is created if needed. The **File** argument is
-the base64 content, not the filename.
+the base64 content, not the filename. Use raw base64 content, not a
+`data:...;base64,` URL. The file is replaced if it already exists; this
+action does not append data or return a file URL.
 
 ## Save Image Token
 
 Uploads an image supplied by an **Image** token to the selected FTP
 Connection. Choose a destination directory and enter a filename in **Path**, or
 provide a full FTP path, including the filename. The parent directory is
-created if needed.
+created if needed. Use a varying filename if you want to keep previous images
+instead of replacing the same file. This action does not return a file URL.

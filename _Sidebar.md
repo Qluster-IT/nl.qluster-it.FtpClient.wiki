@@ -4,6 +4,8 @@
 - [Getting started](Getting-Started)
 - [Devices](Devices)
   - [FTP Connection](FTP-Connection)
-- Flow cards
+- [Flows](Flows)
   - [Actions](Flow-Actions)
+  - [BLL coding](BLL-Coding)
+- [Examples](Examples)
 - [Troubleshooting](Troubleshooting)

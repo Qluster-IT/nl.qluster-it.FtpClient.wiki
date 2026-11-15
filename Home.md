@@ -10,6 +10,7 @@ actions, generate file URLs, or create and save image tokens.
 | Configure a connection or its file URLs | [FTP Connection device](FTP-Connection) |
 | Browse, upload, download, or organize files | [Devices](Devices) |
 | Use FTP files in a Flow | [Flow actions](Flow-Actions) |
+| Save camera snapshots, play audio, or export text | [Examples](Examples) |
 | Fix a connection or file-access problem | [Troubleshooting](Troubleshooting) |
 
 ## What you can do
@@ -32,3 +33,19 @@ Homey as well as FTP Client.
 
 This manual describes the app's current development version. The available
 settings and Flow cards can change between app versions.
+
+## File browser at a glance
+
+![FTP Client repair view showing folders and audio files in a grid](images/file-browser-grid.png)
+
+*Original screenshot from the developer's [community topic](https://community.homey.app/t/70876/11).
+The surrounding Homey interface and language may differ in your version.*
+
+## Installation and support
+
+- [Install FTP Client](https://homey.app/a/nl.qluster-it.FtpClient/).
+- Read the [FTP Client community topic](https://community.homey.app/t/70876)
+  for discussions and user examples.
+- Report reproducible bugs or request features in the
+  [GitHub issue tracker](https://github.com/Qluster-IT/nl.qluster-it.FtpClient/issues).
+  Older forum posts refer to Bitbucket; the project has moved to GitHub.
