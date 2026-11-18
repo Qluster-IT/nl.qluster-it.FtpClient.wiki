@@ -36,11 +36,10 @@ Set the duration long enough for the next action to finish. A value of
 Provide a direct image URL, set the availability to `60` seconds, and pass
 **Image** to a compatible notification or image-display action.
 
-![URL-to-image action with its Image output token](images/image-url-action.png)
+[![Flow illustration showing a direct image URL converted to an Image token for a consuming action](images/http-image-token.svg)](images/http-image-token.svg)
 
-*Historical [developer screenshot](https://community.homey.app/t/70876/74),
-in Dutch. The purple **Image** output feeds the consuming action. It uses
-30 seconds, while the example above uses 60 seconds.*
+*Flow illustration, not a Homey screen. The **Image** output is a picture
+token, not a text URL.*
 
 For an FTP-hosted image, use [Get an Image Token](Flow-Actions-Get-an-Image-Token)
 instead. See [Examples](Examples) for complete workflows.

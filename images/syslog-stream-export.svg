@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300" role="img" aria-labelledby="title desc">
+  <title id="title">Stream a Simple (Sys) Log export directly to FTP</title>
+  <desc id="desc">The FTP export action streams a chosen format to a path; success and error outputs go to separate log actions.</desc>
+  <style>text[font-size="14"]{font-size:19px}text[font-size="15"]{font-size:20px}text[font-size="16"]{font-size:21px}text[font-size="17"]{font-size:22px}</style>
+  <rect width="900" height="300" rx="18" fill="#f4f4fa"/>
+  <text x="36" y="46" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#555">DIRECT LOG EXPORT · FLOW ILLUSTRATION</text>
+  <rect x="42" y="108" width="150" height="84" rx="14" fill="#fff" stroke="#c9cad6" stroke-width="2"/>
+  <text x="78" y="158" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#26263a">Start</text>
+  <rect x="252" y="92" width="264" height="116" rx="14" fill="#fff" stroke="#7ea7df" stroke-width="2"/>
+  <text x="275" y="132" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#26263a">Stream log export</text>
+  <text x="275" y="169" font-family="Arial,sans-serif" font-size="14" fill="#555">CSV / Excel / JSON</text>
+  <rect x="620" y="54" width="220" height="76" rx="14" fill="#fff" stroke="#8ab99b" stroke-width="2"/>
+  <text x="646" y="100" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#17643e">Success → Info</text>
+  <rect x="620" y="174" width="220" height="76" rx="14" fill="#fff" stroke="#d99a9a" stroke-width="2"/>
+  <text x="646" y="220" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#9b3333">Failure → Error</text>
+  <path d="M196 150h50m-10-8 10 8-10 8M520 130h50l40-38m-50 38h50l40 82" fill="none" stroke="#3478d4" stroke-width="3"/>
+</svg>

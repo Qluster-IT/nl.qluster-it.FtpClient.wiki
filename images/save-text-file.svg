@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300" role="img" aria-labelledby="title desc">
+  <title id="title">Save a small text file with Base64</title>
+  <desc id="desc">The Base64 value MjA equals text 20, which FTP Client saves as temperature.txt.</desc>
+  <style>text[font-size="14"]{font-size:19px}text[font-size="15"]{font-size:20px}text[font-size="16"]{font-size:21px}text[font-size="17"]{font-size:22px}</style>
+  <rect width="900" height="300" rx="18" fill="#f4f4fa"/>
+  <text x="36" y="46" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#555">TEXT FILE · FLOW ILLUSTRATION</text>
+  <rect x="54" y="96" width="220" height="122" rx="14" fill="#fff" stroke="#c9cad6" stroke-width="2"/>
+  <text x="78" y="137" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#26263a">File input</text>
+  <text x="78" y="176" font-family="Consolas,monospace" font-size="20" fill="#3478d4">MjA=</text>
+  <rect x="340" y="96" width="230" height="122" rx="14" fill="#fff" stroke="#7ea7df" stroke-width="2"/>
+  <text x="364" y="137" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#26263a">Save File from base64</text>
+  <text x="364" y="176" font-family="Arial,sans-serif" font-size="14" fill="#555">Folder + temperature.txt</text>
+  <rect x="636" y="96" width="208" height="122" rx="14" fill="#fff" stroke="#c9cad6" stroke-width="2"/>
+  <text x="660" y="137" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#26263a">FTP file</text>
+  <text x="660" y="176" font-family="Consolas,monospace" font-size="16" fill="#555">Contents: 20</text>
+  <path d="M278 157h56m-10-10 10 10-10 10M574 157h56m-10-10 10 10-10 10" fill="none" stroke="#3478d4" stroke-width="3"/>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300" role="img" aria-labelledby="title desc">
+  <title id="title">Create and upload an HTML file</title>
+  <desc id="desc">HomeyScript builds text, encodes it as Base64, and passes the result to FTP Client to save index.html.</desc>
+  <style>text[font-size="14"]{font-size:19px}text[font-size="15"]{font-size:20px}text[font-size="16"]{font-size:21px}text[font-size="17"]{font-size:22px}</style>
+  <rect width="900" height="300" rx="18" fill="#f4f4fa"/>
+  <text x="36" y="46" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#555">HTML FILE · FLOW ILLUSTRATION</text>
+  <rect x="40" y="94" width="210" height="128" rx="14" fill="#fff" stroke="#c9cad6" stroke-width="2"/>
+  <text x="62" y="136" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#26263a">HomeyScript</text>
+  <text x="62" y="174" font-family="Arial,sans-serif" font-size="14" fill="#555">Build HTML text</text>
+  <rect x="286" y="94" width="188" height="128" rx="14" fill="#fff" stroke="#c9cad6" stroke-width="2"/>
+  <text x="308" y="136" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#26263a">Encode</text>
+  <text x="308" y="174" font-family="Arial,sans-serif" font-size="14" fill="#555">UTF-8 → Base64</text>
+  <rect x="510" y="94" width="210" height="128" rx="14" fill="#fff" stroke="#7ea7df" stroke-width="2"/>
+  <text x="532" y="136" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#26263a">FTP Client</text>
+  <text x="532" y="174" font-family="Arial,sans-serif" font-size="14" fill="#555">Save index.html</text>
+  <rect x="756" y="94" width="108" height="128" rx="14" fill="#fff" stroke="#c9cad6" stroke-width="2"/>
+  <text x="774" y="136" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#26263a">Open page</text>
+  <text x="774" y="174" font-family="Arial,sans-serif" font-size="14" fill="#555">Check page</text>
+  <path d="M254 158h26m-9-8 9 8-9 8M478 158h26m-9-8 9 8-9 8M724 158h26m-9-8 9 8-9 8" fill="none" stroke="#3478d4" stroke-width="3"/>
+</svg>

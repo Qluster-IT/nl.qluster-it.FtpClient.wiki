@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300" role="img" aria-labelledby="title desc">
+  <title id="title">Choose fixed or changing snapshot filenames</title>
+  <desc id="desc">A fixed filename replaces the current image; a timestamped filename keeps separate snapshots and needs a retention policy.</desc>
+  <style>text[font-size="14"]{font-size:19px}text[font-size="15"]{font-size:20px}text[font-size="16"]{font-size:21px}text[font-size="17"]{font-size:22px}</style>
+  <rect width="900" height="300" rx="18" fill="#f4f4fa"/>
+  <text x="36" y="46" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#555">SNAPSHOT NAMES · STORAGE ILLUSTRATION</text>
+  <rect x="54" y="92" width="350" height="150" rx="14" fill="#fff" stroke="#c9cad6" stroke-width="2"/>
+  <text x="82" y="132" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#26263a">Fixed name</text>
+  <text x="82" y="170" font-family="Consolas,monospace" font-size="16" fill="#555">doorbell.jpg</text>
+  <text x="82" y="210" font-family="Arial,sans-serif" font-size="14" fill="#555">Each run replaces the previous file.</text>
+  <rect x="496" y="92" width="350" height="150" rx="14" fill="#fff" stroke="#c9cad6" stroke-width="2"/>
+  <text x="524" y="132" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#26263a">Timestamped name</text>
+  <text x="524" y="170" font-family="Consolas,monospace" font-size="15" fill="#555">doorbell-{time}.jpg</text>
+  <text x="524" y="210" font-family="Arial,sans-serif" font-size="14" fill="#555">Keeps copies; plan when to delete them.</text>
+  <path d="M412 167h74m-12-10 12 10-12 10" fill="none" stroke="#3478d4" stroke-width="3"/>
+</svg>

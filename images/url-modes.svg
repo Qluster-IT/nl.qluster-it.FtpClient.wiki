@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="320" viewBox="0 0 900 320" role="img" aria-labelledby="title desc">
+  <title id="title">Choose a URL mode for Homey-served files</title>
+  <desc id="desc">Local HTTP is for a trusted local network, Local SSL uses Homey's local hostname, and Cloud SSL supports remote access.</desc>
+  <style>text[font-size="14"]{font-size:19px}text[font-size="15"]{font-size:20px}text[font-size="16"]{font-size:21px}text[font-size="17"]{font-size:22px}</style>
+  <rect width="900" height="320" rx="18" fill="#f4f4fa"/>
+  <text x="36" y="46" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#555">URL MODES · CHOOSE BY REACHABILITY</text>
+  <g font-family="Arial,sans-serif">
+    <rect x="36" y="78" width="260" height="190" rx="14" fill="#fff" stroke="#c9cad6" stroke-width="2"/>
+    <text x="60" y="122" font-size="16" font-weight="700" fill="#26263a">Local · HTTP</text>
+    <text x="60" y="162" font-size="14" fill="#555">Local network only</text>
+    <text x="60" y="190" font-size="14" fill="#555">Not encrypted</text>
+    <text x="60" y="232" font-size="14" fill="#555">For trusted local clients</text>
+    <rect x="320" y="78" width="260" height="190" rx="14" fill="#fff" stroke="#7ea7df" stroke-width="2"/>
+    <text x="344" y="122" font-size="16" font-weight="700" fill="#26263a">Local · SSL</text>
+    <text x="344" y="162" font-size="14" fill="#555">Local network only</text>
+    <text x="344" y="190" font-size="14" fill="#555">HTTPS by local name</text>
+    <text x="344" y="232" font-size="14" fill="#555">Client must resolve Homey</text>
+    <rect x="604" y="78" width="260" height="190" rx="14" fill="#fff" stroke="#8ab99b" stroke-width="2"/>
+    <text x="628" y="122" font-size="16" font-weight="700" fill="#26263a">Cloud · SSL</text>
+    <text x="628" y="162" font-size="14" fill="#555">Remote access</text>
+    <text x="628" y="190" font-size="14" fill="#555">HTTPS through Homey cloud</text>
+    <text x="628" y="232" font-size="14" fill="#555">Needs cloud connection</text>
+  </g>
+</svg>

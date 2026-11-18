@@ -11,7 +11,7 @@ as the current time. FTP Client supports these expressions in the fields below.
 
 - **URL** in **Get an Image Token from URL**.
 - **Path / Filename** in **Get an Image Token**, **Save Image Token**, and
-  **Save File from base64**.
+  **Save File from base64**, and **Save file from URL**.
 
 The FTP file/folder selectors and the base64 **File** content do not evaluate
 these expressions. Put filename expressions in a supported filename field,
@@ -36,10 +36,15 @@ each run. `Date.now()` returns milliseconds since 1 January 1970. If two saves
 happen in the same millisecond (one-thousandth of a second), add another
 distinguishing value so they do not use the same name.
 
+[![Illustration of the fixed filename and the BLL Date.now expression for successive snapshots](images/dynamic-filename.svg)](images/dynamic-filename.svg)
+
+*Filename illustration: dynamic names keep separate files and need a
+retention plan.*
+
 ## Human-readable dates
 
 For formatted filenames, use BLL's
-[FTP filename examples](https://github.com/Qluster-IT/nl.qluster-it.BetterLogicLibrary/wiki/App-FTP-Client#two-filename-styles-from-the-ftp-topic).
+[FTP filename examples](https://github.com/Qluster-IT/nl.qluster-it.BetterLogicLibrary/wiki/App-FTP-Client#use-a-shared-format-in-the-filename).
 Its [date reference](https://github.com/Qluster-IT/nl.qluster-it.BetterLogicLibrary/wiki/BLL-Date)
 documents current format codes, locale, and time-zone behavior.
 

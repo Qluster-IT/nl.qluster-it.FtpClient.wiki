@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300" role="img" aria-labelledby="title desc">
+  <title id="title">Process FTP images one by one</title>
+  <desc id="desc">Get file paths as JSON, loop over each path, request its image token, then update an AVD camera field.</desc>
+  <style>text[font-size="14"]{font-size:19px}text[font-size="15"]{font-size:20px}text[font-size="16"]{font-size:21px}text[font-size="17"]{font-size:22px}</style>
+  <rect width="900" height="300" rx="18" fill="#f4f4fa"/>
+  <text x="36" y="46" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#555">FTP IMAGE LOOP · FLOW ILLUSTRATION</text>
+  <rect x="36" y="98" width="174" height="118" rx="14" fill="#fff" stroke="#c9cad6" stroke-width="2"/>
+  <text x="56" y="139" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#26263a">File paths</text>
+  <text x="56" y="177" font-family="Arial,sans-serif" font-size="14" fill="#555">List image paths</text>
+  <rect x="244" y="98" width="174" height="118" rx="14" fill="#fff" stroke="#c9cad6" stroke-width="2"/>
+  <text x="264" y="139" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#26263a">JSON loop</text>
+  <text x="264" y="177" font-family="Arial,sans-serif" font-size="14" fill="#555">One per loop</text>
+  <rect x="452" y="98" width="174" height="118" rx="14" fill="#fff" stroke="#7ea7df" stroke-width="2"/>
+  <text x="472" y="139" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#26263a">Image token</text>
+  <text x="472" y="177" font-family="Arial,sans-serif" font-size="14" fill="#555">Current path</text>
+  <rect x="660" y="98" width="204" height="118" rx="14" fill="#fff" stroke="#c9cad6" stroke-width="2"/>
+  <text x="680" y="139" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#26263a">AVD camera</text>
+  <text x="680" y="177" font-family="Arial,sans-serif" font-size="14" fill="#555">Image input</text>
+  <path d="M214 157h24m-8-8 8 8-8 8M422 157h24m-8-8 8 8-8 8M630 157h24m-8-8 8 8-8 8" fill="none" stroke="#3478d4" stroke-width="3"/>
+</svg>

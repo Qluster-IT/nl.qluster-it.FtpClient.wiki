@@ -6,6 +6,8 @@
     - [FTP Connection](FTP-Connection)
         - [Settings](FTP-Connection#device-settings)
         - [Flowcards](FTP-Connection-Flowcards)
+            - [Triggers](FTP-Connection-Flow-Triggers)
+            - [Conditions](FTP-Connection-Flow-Conditions)
             - [Actions](FTP-Connection-Flow-Actions)
 - [Flows](Flows)
     - [Actions](Flow-Actions)

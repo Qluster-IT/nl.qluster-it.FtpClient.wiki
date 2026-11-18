@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300" role="img" aria-labelledby="title desc">
+  <title id="title">FTP connection status and transfer alert</title>
+  <desc id="desc">Light-mode illustration separating connection readiness from the transfer-error alert.</desc>
+  <style>text[font-size="14"]{font-size:19px}text[font-size="15"]{font-size:20px}text[font-size="16"]{font-size:21px}text[font-size="17"]{font-size:22px}text[font-size="18"]{font-size:23px}</style>
+  <rect width="900" height="300" rx="18" fill="#f4f4fa"/>
+  <text x="36" y="46" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#555">DEVICE STATUS · ILLUSTRATION, NOT A SCREENSHOT</text>
+  <rect x="36" y="70" width="400" height="190" rx="14" fill="#fff" stroke="#c9cad6" stroke-width="2"/>
+  <text x="62" y="112" font-family="Arial,sans-serif" font-size="18" fill="#555">FTP status</text>
+  <text x="62" y="174" font-family="Arial,sans-serif" font-size="38" font-weight="700" fill="#167246">Ready</text>
+  <text x="62" y="214" font-family="Arial,sans-serif" font-size="16" fill="#555">Homey can list the root.</text>
+  <rect x="464" y="70" width="400" height="190" rx="14" fill="#fff" stroke="#c9cad6" stroke-width="2"/>
+  <text x="490" y="112" font-family="Arial,sans-serif" font-size="18" fill="#555">Transfer error</text>
+  <text x="490" y="174" font-family="Arial,sans-serif" font-size="38" font-weight="700" fill="#167246">No</text>
+  <text x="490" y="214" font-family="Arial,sans-serif" font-size="16" fill="#555">Clear after review.</text>
+</svg>

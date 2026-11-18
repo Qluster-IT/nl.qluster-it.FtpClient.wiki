@@ -13,10 +13,18 @@ for expressions in supported URL and filename fields.
 [Get an Image Token from URL](Flow-Actions-Get-an-Image-Token-from-URL)
 creates an Image token from an HTTP/HTTPS address, without an FTP connection.
 
+## App action
+
+| Card | Purpose |
+| --- | --- |
+| [Get an Image Token from URL](Flow-Actions-Get-an-Image-Token-from-URL) | Load an image from an HTTP/HTTPS address into an Image token. |
+
 ## Device-specific actions
 
-The five FTP server actions are documented under
-[FTP Connection > Flowcards > Actions](FTP-Connection-Flow-Actions).
+FTP Connection actions are documented under
+[FTP Connection > Flowcards > Actions](FTP-Connection-Flow-Actions). That
+index covers connection checks, transfer-alert reset, file URLs and listings,
+image tokens, uploads, and streamed Simple (Sys) Log exports.
 
-Each card page explains its arguments, outputs, behavior, limitations, and
-an example. Return to the [Flows index](Flows) for related guides.
+Return to the [Flows index](Flows) for the full card list, including device
+triggers and conditions.

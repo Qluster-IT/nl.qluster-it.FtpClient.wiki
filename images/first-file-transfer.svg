@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300" role="img" aria-labelledby="title desc">
+  <title id="title">First FTP file transfer steps</title>
+  <desc id="desc">Choose a test file in Repair, wait for upload progress, refresh, then download and check it.</desc>
+  <style>text[font-size="14"]{font-size:19px}text[font-size="15"]{font-size:20px}text[font-size="16"]{font-size:21px}text[font-size="17"]{font-size:22px}</style>
+  <rect width="900" height="300" rx="18" fill="#f4f4fa"/>
+  <text x="36" y="46" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#555">FIRST FILE TRANSFER · STEP ILLUSTRATION</text>
+  <g font-family="Arial,sans-serif">
+    <rect x="36" y="80" width="184" height="150" rx="14" fill="#fff" stroke="#c9cad6" stroke-width="2"/>
+    <text x="58" y="116" font-size="16" font-weight="700" fill="#26263a">1 · Select</text>
+    <text x="58" y="151" font-size="15" fill="#555">Select file</text><text x="58" y="176" font-size="15" fill="#555">In Repair.</text>
+    <rect x="254" y="80" width="184" height="150" rx="14" fill="#fff" stroke="#c9cad6" stroke-width="2"/>
+    <text x="276" y="116" font-size="16" font-weight="700" fill="#26263a">2 · Wait</text>
+    <text x="276" y="151" font-size="15" fill="#555">Watch progress</text><text x="276" y="176" font-size="15" fill="#555">One at a time</text>
+    <rect x="472" y="80" width="184" height="150" rx="14" fill="#fff" stroke="#c9cad6" stroke-width="2"/>
+    <text x="494" y="116" font-size="16" font-weight="700" fill="#26263a">3 · Refresh</text>
+    <text x="494" y="151" font-size="15" fill="#555">Check folder</text><text x="494" y="176" font-size="15" fill="#555">File is visible</text>
+    <rect x="690" y="80" width="174" height="150" rx="14" fill="#fff" stroke="#c9cad6" stroke-width="2"/>
+    <text x="712" y="116" font-size="16" font-weight="700" fill="#26263a">4 · Verify</text>
+    <text x="712" y="151" font-size="15" fill="#555">Download it</text><text x="712" y="176" font-size="15" fill="#555">Check contents</text>
+  </g>
+  <path d="M222 155h24m-8-8 8 8-8 8M440 155h24m-8-8 8 8-8 8M658 155h24m-8-8 8 8-8 8" fill="none" stroke="#3478d4" stroke-width="3"/>
+</svg>

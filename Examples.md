@@ -11,6 +11,8 @@ These workflows build on examples discussed in the
 checked against the current app. Other apps supply the triggers and consuming
 actions that use the file or image; their exact card names can vary.
 
+Tap any diagram to open the full-size image for zooming on a phone.
+
 **On this page**
 
 - [Before you start](#before-you-start)
@@ -18,6 +20,10 @@ actions that use the file or image; their exact card names can vary.
 - [Audio playback](#play-an-audio-file-on-a-speaker)
 - [Text and HTML files](#save-text-or-html-as-a-file)
 - [App exports](#export-a-file-supplied-by-another-app)
+- [Copy a file from a URL](#copy-a-file-from-a-url)
+- [Simple (Sys) Log export](#save-a-simple-sys-log-export-to-ftp)
+- [FTP monitoring](#monitor-ftp-availability)
+- [Working directory](#keep-file-operations-inside-a-working-directory)
 - [HTTP images](#retrieve-an-image-from-an-http-url)
 - [Several FTP images](#process-several-ftp-images)
 - [Errors and execution order](#handle-errors-and-execution-order)
@@ -43,6 +49,20 @@ Use a writable test folder and sample files that you can safely replace.
   from the preceding card, not a similarly named token from another branch.
 - Check the expected result after each step before adding schedules or loops.
 
+## Copy a file from a URL
+
+When another app or server supplies a direct download URL, use
+[Save file from URL](FTP-Connection-Flow-Actions-Save-file-from-URL).
+Select a writable test Path, enter an unused destination filename, and
+connect the source URL token to **URL**. Save the Flow, then run it and
+compare the saved file with the source.
+
+![Illustration showing a direct file URL copied to a selected FTP path and checked after upload](images/save-file-from-url.svg)
+
+*Connection illustration: pass the URL, not the file contents, between
+cards. For log archives, prefer the dedicated
+[Simple (Sys) Log export card](FTP-Connection-Flow-Actions-Save-Simple-Sys-Log-export).*
+
 ## Save a camera snapshot to a NAS
 
 A **NAS** is a network storage device. In this example, you'll save a picture
@@ -59,6 +79,11 @@ your camera returns another format.
 4. Add FTP Client's **Save Image Token** action and supply that Image token.
 5. Select a writable test folder and enter `doorbell-test.jpg` as the filename.
 6. Run the Flow, refresh the FTP folder in **Repair**, and download the file.
+
+[![Flow illustration connecting a camera event's Image token to Save Image Token and an FTP file](images/camera-snapshot-to-ftp.svg)](images/camera-snapshot-to-ftp.svg)
+
+*Flow illustration, not a Homey screen. Connect the camera's Image token to
+**Save Image Token**.*
 
 | Source | Connect to |
 | --- | --- |
@@ -101,6 +126,11 @@ A fixed name keeps one current image; varying names build an archive and
 need a plan for deleting old files on the server. Avoid storing camera images longer than
 needed, and restrict access to the archive.
 
+[![Illustration comparing a fixed snapshot filename with timestamped files and their retention needs](images/camera-snapshot-retention.svg)](images/camera-snapshot-retention.svg)
+
+*Filename illustration: a fixed name replaces one file; varying names need
+an archive-retention plan.*
+
 See the [snapshot-saving discussion](https://community.homey.app/t/70876/93)
 and [BLL coding](BLL-Coding).
 
@@ -114,6 +144,11 @@ as `track.mp3`; renaming another format to `.mp3` does not convert it.
 2. Add **Get file URL**, select the FTP Connection and the audio file.
 3. Connect its output to your speaker app's action that accepts an audio URL.
 4. Use **URL** or **Cloud URL**, depending on which address the speaker can reach.
+
+[![Flow illustration connecting an FTP audio file through Get file URL to a speaker address field](images/audio-playback.svg)](images/audio-playback.svg)
+
+*Flow illustration, not a Homey screen. Generate the URL immediately before
+the speaker action.*
 
 | Source | Connect to |
 | --- | --- |
@@ -141,6 +176,10 @@ Connect **Get file URL**'s **URL** or **Cloud URL** tag to Music Url Converter's
 **Play URL** action, in its **URL** field. Run the URL card first so playback
 receives the newly created address.
 
+[![Flow illustration connecting Get file URL to Music Url Converter and Homey's speaker](images/music-url-converter.svg)](images/music-url-converter.svg)
+
+*Flow illustration, not a Homey screen. Connect the URL token to **Play URL**.*
+
 Start with a short MP3 or WAV. Check the converter's
 [accepted response types and size limits](https://github.com/Qluster-IT/nl.qluster-it.MusicUrlConverter/wiki/Formats-and-Limits):
 the file extension alone is not enough, and your Homey must be able to download
@@ -163,11 +202,19 @@ Copy this value into **File**, without adding quotes:
 MjA=
 ```
 
+The saved HP2023 example **FTP Client Wiki - Save a text file** is disabled
+and uses this value to create `temperature.txt`. It has not been run.
+
 1. Add **Save File from base64** to a Flow you can run manually.
 2. Select your FTP Connection and a writable test directory.
 3. Paste the base64 value above into **File** and enter `temperature.txt`
    in the filename field.
 4. Run the Flow, refresh the folder in **Repair**, and download the file.
+
+[![Flow illustration showing the Base64 value MjA= saved as temperature.txt containing 20](images/save-text-file.svg)](images/save-text-file.svg)
+
+*Flow illustration, not a Homey screen. The input is Base64 for the text
+`20`, not an encrypted value.*
 
 **Expected result:** `temperature.txt` contains exactly `20`.
 
@@ -210,6 +257,11 @@ Use `temperature.txt` as the destination filename. Replace the example value
 with the value your Flow or script supplies. These saves replace the file;
 they do not append readings to a log.
 
+[![Flow illustration showing HomeyScript creating HTML, encoding it, and saving index.html through FTP Client](images/homeyscript-html-file.svg)](images/homeyscript-html-file.svg)
+
+*Flow illustration, not a Homey screen. Pass the script's returned text
+token to the FTP action's **File** field.*
+
 See the [community HTML example](https://community.homey.app/t/70876/144).
 
 ## Export a file supplied by another app
@@ -235,6 +287,11 @@ For variable reports, see
 | Simple (Sys) Log: **Log**, exported as Excel (base64) | **Save File from base64**: **File** |
 | BLL: **Variables**, exported as Excel (base64) | **Save File from base64**: **File** |
 
+[![Flow illustration showing an app's Base64 export token saved as a matching file on FTP](images/app-export-to-ftp.svg)](images/app-export-to-ftp.svg)
+
+*Flow illustration, not a Homey screen. Use an extension that matches the
+exported bytes.*
+
 **Expected result:** the saved `.xlsx` opens as an Excel workbook containing
 the producer's exported records or variables. Test manually before enabling
 a schedule. Prefer a fixed filename for a replaceable current report, or
@@ -243,6 +300,116 @@ varying filenames with a retention policy for an archive.
 Do not base64-encode an already encoded token again. If the other app returns
 binary data, it must first be converted to base64; treating raw binary as a
 text response can corrupt the file.
+
+## Save a Simple (Sys) Log export to FTP
+
+Use the device-level **Save a Simple (Sys) Log export** action when you want
+to archive a log directly to FTP. Unlike an export passed through a Flow
+token, this action streams the export and does not put the entire file into a
+Base64 token.
+
+**Requires:** Simple (Sys) Log installed and running, a working FTP Connection
+with write access, and Advanced Flow if you want to add an error path.
+
+The saved HP2023 example **FTP Client Wiki - Direct log export** is disabled
+and uses CSV at the FTP root as `wiki-log-export.csv`. It sends the action's
+success output to an Info log and its error output to an Error log; it has not
+been run.
+
+1. Add **Save a Simple (Sys) Log export** and select the FTP Connection.
+2. Choose **CSV**, **Excel (.xlsx)**, or **JSON**. For the saved example,
+   choose **CSV**.
+3. Optionally select a destination folder; the saved example uses the
+   configured working-directory root.
+4. Enter a filename, including a matching extension. The saved example uses
+   `wiki-log-export.csv`.
+5. Connect a manual trigger or schedule to the action. In Advanced Flow,
+   connect success to an Info log and error to a separate Error log.
+6. Save and review the Flow. When ready, enable it, then inspect and download
+   the export in the Repair browser.
+
+| Setting | Example |
+| --- | --- |
+| Format | CSV |
+| Folder | Configured working-directory root |
+| Filename | `wiki-log-export.csv` |
+
+[![Flow illustration of the streamed log-export action with separate success and error paths](images/syslog-stream-export.svg)](images/syslog-stream-export.svg)
+
+*Flow illustration, not a Homey screen. The export action sends the selected
+file format directly to FTP.*
+
+**Expected result:** the FTP folder contains a readable export. The action
+waits for Simple (Sys) Log to prepare the file, then transfers it as a stream.
+The export can fail if the app is not running or cannot prepare the selected
+format. Fixed filenames replace the previous export; choose a retention policy
+if you use a new filename for each run.
+
+This action requires **Simple (Sys) Log** and **Better Logic Library** to be
+running. See the [integration setup](App-Simple-Sys-Log) and its
+[dedicated Flow-card reference](FTP-Connection-Flow-Actions-Save-Simple-Sys-Log-export).
+For a base64 export token from another app or an older flow, use
+[Save File from base64](Flow-Actions-Save-File-from-base64) instead.
+
+## Monitor FTP availability
+
+Use connection triggers for changes and a transfer-failure trigger for
+individual errors. FTP status and the transfer-error alert are independent:
+a failed file operation sets the alert but does not itself mean the FTP
+server is unavailable.
+
+The saved HP2023 example **FTP Client Wiki - Monitor FTP events** is disabled
+and contains three independent trigger branches:
+
+1. **FTP became ready** → add a Simple (Sys) Log Info entry.
+2. **FTP became unavailable** → add a Simple (Sys) Log Warning entry.
+3. **A transfer failed** → add a Simple (Sys) Log Error entry containing the
+   **Operation**, **File path**, and **Reason** tokens.
+4. Select the same FTP Connection device for each trigger and keep private
+   URLs and credentials out of the log messages.
+5. Save and review the Flow before enabling it. This example has not been run.
+
+Use **Transfer error is active** in a separate Flow to check the latched alert,
+and add **Clear transfer error** after it has been investigated. Add
+**Check FTP connection now** when a Flow needs an immediate check; it reports
+a Flow error if the check fails.
+
+[![Flow illustration separating connection-status changes from transfer failures and the latched alert](images/monitor-ftp-events.svg)](images/monitor-ftp-events.svg)
+
+*Flow illustration, not a Homey screen. Connection status and transfer alerts
+are separate signals.*
+
+**Expected result:** the ready/unavailable triggers run only when status
+changes. The transfer-failure trigger runs for each failed operation, even
+when the alert is already active. The alert remains active until cleared.
+Status is checked at startup and then every five minutes by default; after
+the first failed check, a retry runs after 15 seconds.
+
+## Keep file operations inside a working directory
+
+Set **Work (Default) Directory** on an FTP Connection, for example
+`Homey/Automation`. FTP Client then shows this as `/` in the Repair browser
+and treats it as the root for every device Flow operation.
+
+1. Open a file action such as **Save File from base64**.
+2. Choose a destination child folder, such as `exports`, in the folder picker.
+3. Enter only the filename `temperature.txt` (or use a relative path).
+4. Run the action and browse the root's `exports` folder in Repair.
+
+[![Path illustration showing Homey/Automation as the configured FTP root and exports/file.csv as a relative path](images/working-directory-root.svg)](images/working-directory-root.svg)
+
+*Path illustration, not a Homey screen. The physical root prefix is hidden
+from Repair and the Flow picker.*
+
+**Expected result:** FTP Client saves to
+`Homey/Automation/exports/temperature.txt` on the server, while the browser
+and Flow picker show the relative folder `exports`. Paths that escape above
+the configured root are rejected. A picker value that already includes the
+root remains accepted.
+
+Leave the setting empty to use the FTP account's own server root. See
+[Work (Default) Directory](FTP-Connection#work-default-directory) for path
+rules and pairing details.
 
 ## Retrieve an image from an HTTP URL
 
@@ -260,6 +427,11 @@ https://etc.athom.com/logo/transparent/128.png
 3. Connect its **Image** token to a compatible display or notification action,
    with no delay between the actions.
 
+[![Flow illustration connecting a direct HTTP image URL to Get an Image Token from URL and a consumer action](images/http-image-token.svg)](images/http-image-token.svg)
+
+*Flow illustration, not a Homey screen. Use a direct image URL and pass the
+Image token immediately to its consumer.*
+
 **Expected result:** the receiving action displays the Homey logo. Replace
 the URL with your own direct image address once the token connection works.
 
@@ -267,12 +439,6 @@ Use **Get an Image Token from URL** with a direct HTTP/HTTPS image address,
 then pass its **Image** output to a compatible action. Set **Available
 duration** long enough for that action to finish. `0` keeps the token
 registered until FTP Client restarts.
-
-![FTP Client URL-to-image action showing its Image output token](images/image-url-action.png)
-
-*Historical [developer screenshot](https://community.homey.app/t/70876/74),
-in Dutch. The purple **Image** output feeds the consuming action. The screenshot
-uses 30 seconds; the test above uses 60 seconds.*
 
 ## Process several FTP images
 
@@ -296,6 +462,11 @@ It covers the named loop, per-item image token, and **Set Camera Image** action.
 | JSON Handler trigger: **Item as text** | **Get an Image Token**: filename/path |
 | **Get an Image Token**: **Image** | AVD **Set Camera Image**: image-token input |
 
+[![Flow illustration showing a JSON file list processed one image path at a time](images/ftp-image-loop.svg)](images/ftp-image-loop.svg)
+
+*Flow illustration, not a Homey screen. Each loop iteration passes one path
+to **Get an Image Token**.*
+
 **Expected result:** each valid path produces an image update on the selected
 AVD camera field. The field shows one image at a time; use a small collection
 first and follow the linked example's timing and path-handling guidance.
@@ -316,6 +487,11 @@ Connect relevant error outputs to a notification or logging action that
 identifies the failed operation. Do not start the normal consuming action
 from the error branch or treat a failed upload as a successful save.
 Keep passwords and private download URLs out of notifications and logs.
+
+[![Flow illustration showing success and error outputs going to separate actions](images/flow-error-handling.svg)](images/flow-error-handling.svg)
+
+*Flow illustration, not a Homey screen. Continue normal processing only from
+the success output.*
 
 For a failed test, locate the first failing card, correct its input or server
 configuration, and run the small test again. See [Troubleshooting](Troubleshooting)

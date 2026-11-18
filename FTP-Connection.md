@@ -9,9 +9,13 @@ server in a Flow without entering them each time.
 **On this page**
 
 - [Pairing](#pairing)
+- [Work (Default) Directory](#work-default-directory)
 - [Device settings](#device-settings)
+- [Status and transfer alerts](#status-and-transfer-alerts)
 - [URL modes](#url-modes)
 - [File browser](#file-browser)
+- [Uploads and temporary downloads](#uploads-and-temporary-downloads)
+- [File icons](#file-icons)
 - [Choosing transfer settings](#choosing-transfer-settings)
 - [Connection security](#connection-security)
 - [Next steps](#next-steps)
@@ -23,11 +27,34 @@ connection, follow the steps in [Getting started](Getting-Started#add-an-ftp-con
 
 FTP Client may list FTP servers discovered on the local network. It also checks
 for supported local services, including Micro Web Server and HTTP/FTP Server.
-Select the matching server to pair it.
+Select the matching server to pair it. The app tries certificate-verified
+secure FTP first, then plain FTP if the secure attempt fails. It saves the
+connection mode that succeeds.
 
-If your server is not discovered, add a custom FTP Connection and enter the
-server's hostname or IP address and port in the device settings. Configure the
-username, password, and security settings there as well.
+If your server is not discovered, choose **Custom FTP Client**, enter its
+hostname or IP address and port, then provide the username and password.
+Choose the root directory before pairing finishes; FTP Client verifies it can
+list that folder. See
+[Getting started](Getting-Started#add-an-ftp-connection).
+
+[![Illustration of verified FTPS, a plain FTP fallback, and checking the selected root](images/pairing-security.svg)](images/pairing-security.svg)
+
+*Connection illustration, not a Homey screen. Prefer verified FTPS and confirm
+the saved security setting.*
+
+### Work (Default) Directory
+
+The optional **Work (Default) Directory** is the root for the Repair browser
+and every Flow operation on this device. Set it during pairing or change it
+later in device settings. The directory must be accessible and listable.
+
+For example, if the root is `Homey/Automation`, the browser shows that folder's
+contents as `/`. A selected child such as `exports` is displayed as
+`exports`, without the physical root prefix. Flow paths can be relative to
+the root, and saved picker choices that already include the root remain
+supported. Paths that resolve above the root are rejected. The root itself
+cannot be renamed, deleted, moved, uploaded to as a file, or downloaded as a
+file. Leave the field empty to use the FTP account's server root.
 
 ## Device settings
 
@@ -42,11 +69,40 @@ options. Save your changes, then reopen **Repair** to check the connection.
 | **Password** | Password for the account. |
 | **Secure** | Connect using FTPS. Enable this if the server requires encrypted FTP. |
 | **Allow incorrect certificate** | Permit a certificate that cannot be validated when using FTPS. This reduces connection security; enable it only for a server you trust. |
-| **Work (Default) Directory** | This setting is currently present in the device settings but is not applied by the app. The FTP account's server-side starting directory determines what the browser shows. |
+| **Work (Default) Directory** | Root folder for the Repair browser and all Flow file operations. Leave empty to use the FTP account's server root. |
+| **FTP status check interval (minutes)** | How often to check whether the configured FTP root can be listed. Default: `5` minutes; allowed range: `1`–`1440` minutes. |
 | **Download Time (Seconds)** | How long FTP Client keeps temporary data for repair-view file downloads and image tokens made from FTP files. The default is `60` seconds. |
 | **URLs used for icons and images** | Select how the file browser obtains its icons: local HTTP, the Homey local HTTPS address, or the Homey cloud HTTPS address. |
 | **URLs used for downloading files** | Select the URL mode used for file downloads from the repair view. |
-| **URLs used for file URLs** | Select the URL mode used by FTP-file image token generation. |
+| **URLs for file links** | Select the URL mode used by FTP-file image token generation. |
+
+### Status and transfer alerts
+
+The device shows two separate capabilities:
+
+| Capability | Meaning |
+| --- | --- |
+| **FTP status** | `Checking` while a check runs, `Ready` when Homey can connect and list the configured root, or `Unavailable` after two consecutive failed checks. |
+| **Transfer error** | `No` until an upload or download fails; then `Yes` until you clear it. It is an alert latch, not a live connection status. |
+
+FTP Client checks the root when the device starts and then at the configured
+interval. After the first failed check, it retries after 15 seconds before
+reporting **Unavailable**. A transfer failure does not directly mark the
+connection unavailable. Use **Check FTP connection now** for an immediate
+check, **FTP is ready** as a Flow condition, and the **FTP became ready** or
+**FTP became unavailable** triggers for state changes.
+
+[![Light-mode illustration separating FTP readiness from the transfer-error alert](images/ftp-status-light.svg)](images/ftp-status-light.svg)
+
+*Light-mode illustration, not a Homey screen. Connection readiness and the
+transfer-error alert are independent.*
+
+Every failed upload or download also fires **A transfer failed**, including
+when the transfer-error alert is already set. Its tokens contain the
+operation, a path relative to the configured root, and a short safe reason.
+Clear the alert with **Clear transfer error** after investigating. See the
+[monitoring examples](Examples#monitor-ftp-availability) and the dedicated
+[Flowcard references](FTP-Connection-Flowcards).
 
 ### URL modes
 
@@ -63,6 +119,11 @@ one. The settings label calls the encrypted options **SSL**.
   remote access when a local address cannot be reached. It depends on the
   cloud connection being available.
 
+[![Light-mode illustration comparing Local HTTP, Local SSL, and Cloud SSL reachability](images/url-modes.svg)](images/url-modes.svg)
+
+*URL-mode illustration, not a Homey screen. Choose the mode based on where the
+client can reach Homey.*
+
 The three URL settings are independent. For example, you can load picker icons
 locally while downloading files from the repair view using Cloud (SSL).
 They do not select the output of **Get file URL**, which returns separate
@@ -74,22 +135,53 @@ Local HTTPS still requires access to your home network.
 
 ## File browser
 
-For this device's five action cards, see
+For this device's action cards, see
 [FTP Connection Flowcards](FTP-Connection-Flowcards). Each card has a dedicated page
 under the device's [Actions index](FTP-Connection-Flow-Actions).
 
-The browser is available from the device's **Repair** view in Homey. It can:
+The browser is available from the device's **Repair** view in Homey. It opens
+at the configured root and can:
 
 - List folders and files, and switch between grid and list views.
+- Search the loaded current folder by filename.
 - Create folders and rename, move, and delete files or folders.
-- Upload multiple files to the selected folder.
+- Upload multiple files to the selected folder with per-file progress.
 - Download a file by opening it or using its download control.
 
 Right-click an item to open its context menu on desktop. On touch devices, use
 the item's controls or press and hold where the Homey interface supports it.
 Folder deletion may delete its contents as well.
 
-See [Getting started](Getting-Started) for screenshots and upload controls.
+See [Getting started](Getting-Started) for the upload steps and their
+illustrations.
+
+### Uploads and temporary downloads
+
+Repair uploads are sent in chunks and staged in private temporary storage on
+Homey before the FTP transfer. FTP Client processes selected files one at a
+time and shows progress. Pending Repair uploads share a `256 MiB` temporary
+storage limit.
+
+Repair downloads and FTP-file image data are temporary. They expire after
+**Download Time (Seconds)**, which defaults to `60` seconds. The shared cache
+for temporary downloads has a `256 MiB` budget. If it is full, wait for
+existing links to expire or choose a smaller file.
+
+The URL mode determines how these files are served: **Local** uses private
+temporary storage and an HTTP link; **Local (SSL)** and **Cloud (SSL)** use
+Homey's HTTPS app URL and temporary download area. Generate a link shortly
+before using it and treat it as private. **Get file URL** uses Better Logic
+Library's URL helper instead and is not controlled by this device's
+**Download Time (Seconds)** setting.
+
+### File icons
+
+The Repair browser and FTP file pickers recognize common audio, video, image,
+archive, document, spreadsheet, presentation, code, text, PDF, CSV, signature,
+and medical-image extensions. Dedicated extension artwork takes priority
+over a general category icon. Unknown extensions use a generic file icon.
+Icons use the device's **URLs for icons and images in Homey** setting, which
+defaults to **Local (SSL)** for new devices.
 
 ## Choosing transfer settings
 
@@ -133,14 +225,18 @@ controls how clients reach files served through Homey; it does not change how
 Homey connects to the FTP server.
 
 FTP Client uses FTP or FTPS, not SFTP over SSH. Plain FTP sends credentials
-and data without encryption; prefer FTPS, especially for internet-hosted servers.
-Use a hostname matching the server's certificate and a valid certificate where
-possible, rather than disabling certificate validation.
+and data without encryption. Pairing tries certificate-verified FTPS first,
+then plain FTP if the secure attempt fails; check the saved **Secure** setting
+after pairing and prefer FTPS, especially for internet-hosted servers. Use a
+hostname matching the server's valid certificate rather than disabling
+certificate validation.
 
 ## Next steps
 
 Once the connection passes the
 [small-file transfer check](Getting-Started#verify-your-first-file-transfer),
-choose a card from [FTP Connection Flowcards](FTP-Connection-Flowcards).
+choose a card from [FTP Connection Flowcards](FTP-Connection-Flowcards). To
+archive logs without a Base64 Flow token, see
+[Save a Simple (Sys) Log export](FTP-Connection-Flow-Actions-Save-Simple-Sys-Log-export).
 For a failed connection, use the
 [ordered troubleshooting checks](Troubleshooting#the-device-cannot-connect).

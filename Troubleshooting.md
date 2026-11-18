@@ -14,6 +14,9 @@ to separate a basic FTP problem from an integration problem.
 - [Connection fails](#the-device-cannot-connect)
 - [Browser does not load](#the-file-browser-does-not-load)
 - [Upload controls or missing files](#upload-selection-has-no-confirmation-button)
+- [Upload or download size limit](#temporary-transfer-storage-is-full)
+- [Status and transfer alert](#ftp-status-and-transfer-alert-disagree)
+- [Log export errors](#a-simple-sys-log-export-fails)
 - [Unreadable saved content](#a-saved-file-is-unreadable-or-contains-unexpected-characters)
 - [Overwrites or invalid filenames](#saved-images-overwrite-each-other-or-have-strange-filenames)
 - [URLs and downloads](#a-file-url-or-download-cannot-be-opened)
@@ -71,17 +74,36 @@ has failed.
 
 ## Upload selection has no confirmation button
 
-**Expected behavior:** selecting files starts the upload automatically. There
-is no separate confirmation button.
+**Expected behavior:** selecting files starts the upload. A progress
+indicator appears, and files are transferred one at a time.
 
 1. Open the folder context menu to choose **Upload file(s)**, including in
    an empty folder.
-2. Select a small test file and wait for the loading overlay to finish.
+2. Select a small test file and wait for its progress indicator to finish.
 3. Refresh the directory. If the file is missing, verify that the account can
    write to that folder and review any error shown.
 
+[![Illustration showing the Repair upload command, file selection, upload progress, and checking the result](images/repair-upload.svg)](images/repair-upload.svg)
+
+*Upload-step illustration, not a Homey screen.*
+
 **Verify:** the uploaded file appears and its downloaded content matches.
 Use the [first transfer test](Getting-Started#verify-your-first-file-transfer).
+
+## Temporary transfer storage is full
+
+Repair uploads are staged in chunks in private Homey temporary storage before
+being sent to FTP. Pending uploads share a `256 MiB` budget. Temporary
+downloads and FTP-file image data also share a `256 MiB` cache.
+
+1. Try with a smaller file and avoid starting many large uploads at once.
+2. For downloads or image links, wait for existing temporary files to expire.
+   For future links, keep **Download Time (Seconds)** only as long as needed;
+   a longer lifetime keeps temporary data around for longer.
+3. Confirm that there is sufficient free temporary storage on Homey.
+
+**Verify:** repeat the operation with a small file and confirm it completes.
+These limits apply to temporary file data; they are not FTP server quotas.
 
 ## A saved file is unreadable or contains unexpected characters
 
@@ -103,6 +125,38 @@ Then try your own file in the app you want to use to open it.
 For an HTTP `413` error, reduce the export size and identify the action or
 request that fails. Browser uploads are split into parts; this does not
 guarantee identical limits for a large Flow token from another app.
+
+## FTP status and transfer alert disagree
+
+**Expected behavior:** **FTP status** checks whether Homey can connect and
+list the configured root. **Transfer error** latches when an upload or
+download fails and stays active until cleared. A failed transfer does not
+necessarily mean the server is unavailable.
+
+1. Run **Check FTP connection now** to check the server and root.
+2. If FTP is Ready but the transfer alert is Yes, inspect the failed action's
+   inputs, folder permissions, and **A transfer failed** tokens.
+3. After resolving the issue, run **Clear transfer error**.
+
+**Verify:** FTP status reflects a successful connection check, and the alert
+returns to No only after it has been explicitly cleared.
+
+## A Simple (Sys) Log export fails
+
+**Likely causes:** Simple (Sys) Log or Better Logic Library is not running,
+the export could not be prepared, or the destination is invalid or unwritable.
+
+1. Confirm that both apps are installed and running on Homey.
+2. Try CSV or JSON with a writable folder and a filename with the matching
+   extension.
+3. Verify that the FTP Connection is Ready and its account can write to the
+   selected directory.
+4. Connect the action's error output to a notification or logging step; do
+   not include credentials or private data in that message.
+
+**Verify:** run the streamed export action once and open the downloaded file.
+If the export needs diagnosis, confirm that Simple (Sys) Log can prepare the
+same format before testing FTP again.
 
 ## Saved images overwrite each other or have strange filenames
 
@@ -145,12 +199,15 @@ speaker or another device can reach the same address or decode the format.
 
 ## The browser starts in an unexpected folder
 
-**Cause:** the FTP server determines the account's starting directory. The
-current app does not apply **Work (Default) Directory**.
+**Cause:** the device's **Work (Default) Directory** is the browser root.
+An empty setting uses the FTP account's server root.
 
-1. Check the FTP account's home directory and folder permissions on the server.
-2. Configure the intended starting directory there, or navigate to the folder
-   in the browser and select it explicitly in Flow cards.
+1. Check **Work (Default) Directory** in device settings and confirm it names
+   an accessible, listable folder.
+2. If the setting is empty, check the FTP account's home directory and folder
+   permissions on the server.
+3. Reopen Repair. In Flows, choose a folder relative to the configured root;
+   do not include the root a second time unless reusing a saved picker value.
 
 **Verify:** reopen **Repair** and confirm that the expected folders are
-accessible. Do not expect changing the unused device setting to alter them.
+accessible from the root. Paths above that root are intentionally rejected.

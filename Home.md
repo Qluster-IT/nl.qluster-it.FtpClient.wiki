@@ -1,9 +1,9 @@
 # FTP Client manual
 
 With FTP Client, you can browse and manage files on an FTP server from Homey.
-You can also use Flows to save camera pictures, open files through a link, or
-send images to another app. Start with a small file transfer, then try a Flow
-when you're ready.
+Use Flows to save pictures and files, create temporary links, archive
+Simple (Sys) Log exports, and react to FTP connection or transfer problems.
+Start with a small file transfer, then try one of the examples.
 
 | I want to… | Start here |
 | --- | --- |
@@ -12,15 +12,20 @@ when you're ready.
 | Configure a connection or its file URLs | [FTP Connection device](FTP-Connection) |
 | Browse, upload, download, or organize files | [Devices](Devices) |
 | Find the right app or device Flow card | [Flows](Flows) |
-| Save camera snapshots, play audio, or export text | [Examples](Examples) |
+| Save camera pictures or archive a log export | [Examples](Examples) |
+| Monitor FTP availability or failed transfers | [FTP Connection Flowcards](FTP-Connection-Flowcards) |
 | Fix a connection or file-access problem | [Troubleshooting](Troubleshooting) |
 
 ## What you can do
 
 - Browse an FTP server's folders and files from a Homey device's repair view.
 - Create, rename, move, upload, download, and delete folders and files.
-- Use Flow cards to get file URLs, list files as JSON, create image tokens, and
-  save base64 data or image tokens to the server.
+- Keep all browsing and Flow file operations inside an optional configured
+  working directory.
+- Monitor FTP availability, check the connection on demand, and receive
+  triggers when the connection changes or a transfer fails.
+- Use Flow cards to get file URLs, list files as JSON, create image tokens,
+  save files and pictures, or stream a Simple (Sys) Log export to FTP.
 - Connect to servers discovered on the network or enter a custom server.
 
 ## Before you start
@@ -39,7 +44,8 @@ and enable it on Homey as well as FTP Client.
 **Recommended first visit:** follow [Getting started](Getting-Started) to
 connect a server and verify a small file transfer. Then try the
 [text-file example](Examples#save-text-or-html-as-a-file) before building
-larger exports or camera workflows.
+larger exports or camera workflows. To keep logs off the Flow token path, see
+[archive a Simple (Sys) Log export](Examples#save-a-simple-sys-log-export-to-ftp).
 
 ### Terms used in this manual
 
@@ -53,17 +59,19 @@ larger exports or camera workflows.
 - **Base64:** a way to represent file contents as text so another app can pass
   them along. It does not encrypt or protect the file.
 - **NAS:** a network storage device, often used to keep shared files or backups.
+- **Working directory:** the folder you choose as the FTP Connection device's
+  root. FTP Client shows that folder as `/` and prevents navigation above it.
 
 This manual describes the app's current development version. The available
 settings and Flow cards can change between app versions.
 
-## File browser at a glance
+## Connection status at a glance
 
-![FTP Client repair view showing folders and audio files in a grid](images/file-browser-grid.png)
+[![Light-mode illustration separating FTP readiness from the transfer-error alert](images/ftp-status-light.svg)](images/ftp-status-light.svg)
 
-*Historical [developer screenshot](https://community.homey.app/t/70876/11).
-The list/grid controls are at the top; folders and files appear below.
-The surrounding Homey interface is in Dutch and may differ from your version.*
+*Light-mode illustration, not a Homey screen. **FTP status** reports the
+connection check; **Transfer error** is a separate alert that stays active
+until cleared.*
 
 ## Installation and support
 
