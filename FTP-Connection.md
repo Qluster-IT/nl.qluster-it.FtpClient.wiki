@@ -37,10 +37,10 @@ Choose the root directory before pairing finishes; FTP Client verifies it can
 list that folder. See
 [Getting started](Getting-Started#add-an-ftp-connection).
 
-[![Illustration of verified FTPS, a plain FTP fallback, and checking the selected root](images/pairing-security.svg)](images/pairing-security.svg)
+[![The actual FTP Client pairing form](images/server-connection-browser.png)](images/server-connection-browser.png)
 
-*Connection illustration, not a Homey screen. Prefer verified FTPS and confirm
-the saved security setting.*
+*The actual FTP Client pairing form. Start with your server address and port, then review the security settings described on this page; no connection was submitted.*
+
 
 ### Work (Default) Directory
 
@@ -92,10 +92,10 @@ connection unavailable. Use **Check FTP connection now** for an immediate
 check, **FTP is ready** as a Flow condition, and the **FTP became ready** or
 **FTP became unavailable** triggers for state changes.
 
-[![Light-mode illustration separating FTP readiness from the transfer-error alert](images/ftp-status-light.svg)](images/ftp-status-light.svg)
+[![FTP Client Flow card example: Status and transfer alerts](images/ftp-status-light-browser.png)](images/ftp-status-light-browser.png)
 
-*Light-mode illustration, not a Homey screen. Connection readiness and the
-transfer-error alert are independent.*
+*Actual Homey card examples, saved but disabled. They have not been run; follow this page for the full setup and connections.*
+
 
 Every failed upload or download also fires **A transfer failed**, including
 when the transfer-error alert is already set. Its tokens contain the
@@ -119,10 +119,10 @@ one. The settings label calls the encrypted options **SSL**.
   remote access when a local address cannot be reached. It depends on the
   cloud connection being available.
 
-[![Light-mode illustration comparing Local HTTP, Local SSL, and Cloud SSL reachability](images/url-modes.svg)](images/url-modes.svg)
+[![The actual Get URL card for a selected file](images/audio-playback-browser.png)](images/audio-playback-browser.png)
 
-*URL-mode illustration, not a Homey screen. Choose the mode based on where the
-client can reach Homey.*
+*The actual Get URL card for a selected file. Choose how its links are generated in the device settings described on this page; this saved example is disabled and has not been run.*
+
 
 The three URL settings are independent. For example, you can load picker icons
 locally while downloading files from the repair view using Cloud (SSL).

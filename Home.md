@@ -67,11 +67,11 @@ settings and Flow cards can change between app versions.
 
 ## Connection status at a glance
 
-[![Light-mode illustration separating FTP readiness from the transfer-error alert](images/ftp-status-light.svg)](images/ftp-status-light.svg)
+[![FTP Client Flow card example: Status and transfer alerts](images/ftp-status-light-browser.png)](images/ftp-status-light-browser.png)
 
-*Light-mode illustration, not a Homey screen. **FTP status** reports the
-connection check; **Transfer error** is a separate alert that stays active
-until cleared.*
+*Actual Homey card examples, saved but disabled. They have not been run; follow this page for the full setup and connections.*
+
+
 
 ## Installation and support
 

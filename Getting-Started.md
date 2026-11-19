@@ -6,9 +6,9 @@ Let's connect your server and check that you can upload and download a small
 file. You don't need to create a Flow for this first test. On a phone, tap an
 illustration to open the full-size image for zooming.
 
-[![Four-step illustration: select a test file, wait for upload progress, refresh, then download and verify](images/first-file-transfer.svg)](images/first-file-transfer.svg)
+[![The actual Save file card with a small example and destination filename](images/save-text-file-browser.png)](images/save-text-file-browser.png)
 
-*Step illustration for the first file transfer; it is not a Homey screen.*
+*The actual Save file card with a small example and destination filename. It is saved but disabled, and has not been run; follow this page to make your own first transfer.*
 
 **On this page**
 
@@ -60,10 +60,10 @@ so you do not replace an existing file.
    before adding the device.
 7. Open the device's **Repair** view to browse its files.
 
-[![Illustration of verified FTPS, a plain FTP fallback, and checking the selected root](images/pairing-security.svg)](images/pairing-security.svg)
+[![The actual FTP Client pairing form](images/server-connection-browser.png)](images/server-connection-browser.png)
 
-*Connection illustration, not a Homey screen. Prefer verified FTPS and confirm
-the saved security setting.*
+*The actual FTP Client pairing form. Start with your server address and port, then review the security settings described on this page; no connection was submitted.*
+
 
 The default FTP port is **21**. Your server may use a different port; use the
 port configured on that server.
@@ -85,9 +85,9 @@ Leave the setting empty to use the FTP account's server root. Existing saved
 Flow picker choices that already include the configured root continue to
 work; FTP Client displays their paths relative to the root.
 
-[![Illustration of the configured server folder as the FTP root and a child path shown relative to it](images/working-directory-root.svg)](images/working-directory-root.svg)
+[![Actual FTP cards using a folder and file path relative to the configured working directory](images/ftp-image-loop-browser.png)](images/ftp-image-loop-browser.png)
 
-*Path illustration, not a Homey screen. A configured root is shown as `/`.*
+*Actual FTP cards using a folder and file path relative to the configured working directory. This saved example is disabled and has not been run.*
 
 See the [working-directory example](Examples#keep-file-operations-inside-a-working-directory)
 for how a selected folder and a filename combine.
@@ -136,10 +136,10 @@ directory when the setting is empty.
 - Drag a file or folder onto another folder to move it. On a phone or tablet,
   select the item first, then begin dragging.
 
-[![Illustration showing the Repair upload command, file selection, upload progress, and checking the result](images/repair-upload.svg)](images/repair-upload.svg)
+[![The actual FTP device menu: choose Repair to open the file browser and reach its upload controls](images/repair-upload-browser.png)](images/repair-upload-browser.png)
 
-*Upload-step illustration, not a Homey screen. Look for **Upload file(s)** in
-the selected folder's controls or context menu.*
+*The actual FTP device menu: choose Repair to open the file browser and reach its upload controls. No file was uploaded.*
+
 
 Right-click or long-press within a folder to access its upload command,
 including when the folder is empty. Choose files in the upload dialog to
@@ -169,9 +169,9 @@ FTP Client can connect to the FTP server provided by the Micro Web Server app:
 
 FTP Client checks for this local service on port `5081`.
 
-[![Illustration of enabling Micro Web Server FTP, pairing the discovered device, and testing a transfer](images/micro-web-server-setup.svg)](images/micro-web-server-setup.svg)
+[![The actual FTP Client pairing form, with an example hostname](images/server-connection-browser.png)](images/server-connection-browser.png)
 
-*Setup illustration, not a Homey screen.*
+*The actual FTP Client pairing form, with an example hostname. Enter the companion server address and FTP port here after setting up that server as described; no connection was submitted.*
 
 Micro Web Server's HTTP hosting is for your local network. Do not expose it
 to the internet by forwarding ports just to use FTP Client. See its
@@ -191,9 +191,9 @@ which offers separate users and a home directory for each account:
 FTP Client checks for this server on port `2100`. Check the server app's
 current Homey compatibility before installing it.
 
-[![Illustration of creating a server user, pairing the detected FTP service, and testing file access](images/http-ftp-server-setup.svg)](images/http-ftp-server-setup.svg)
+[![The actual FTP Client pairing form, with an example hostname](images/server-connection-browser.png)](images/server-connection-browser.png)
 
-*Setup illustration, not a Homey screen.*
+*The actual FTP Client pairing form, with an example hostname. Enter the companion server address and FTP port here after setting up that server as described; no connection was submitted.*
 
 ## Connect a NAS or another FTP server
 

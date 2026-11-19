@@ -15,10 +15,10 @@ The save action expects base64 file data, not plain text.
    **File** field after the script succeeds.
 4. Save as `index.html`, download it and check the sample content.
 
-[![Illustration showing HomeyScript creating and encoding HTML before FTP Client saves index.html](images/homeyscript-html-file.svg)](images/homeyscript-html-file.svg)
+[![FTP Client Flow card example: Set up and test](images/homeyscript-html-file-browser.png)](images/homeyscript-html-file-browser.png)
 
-*Flow illustration, not a Homey screen. Save the returned text token as the
-matching file type.*
+*Actual Homey card examples, saved but disabled. They have not been run; follow this page for the full setup and connections.*
+
 
 The example converts UTF-8 bytes with `Buffer.from(text, 'utf8').toString('base64')`.
 Do not repeat that encoding on data another app already exported as base64.

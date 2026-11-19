@@ -13,9 +13,9 @@ FTP Client does not install or configure the server app.
 3. Select **HTTP/FTP Server** if discovered, then verify the connection settings.
 4. Test [one upload and download](Getting-Started#verify-your-first-file-transfer).
 
-[![Illustration of creating a server user, pairing the detected FTP service, and testing file access](images/http-ftp-server-setup.svg)](images/http-ftp-server-setup.svg)
+[![The actual FTP Client pairing form, with an example hostname](images/server-connection-browser.png)](images/server-connection-browser.png)
 
-*Setup illustration, not a Homey screen. The FTP probe uses port `2100`.*
+*The actual FTP Client pairing form, with an example hostname. Enter the companion server address and FTP port here after setting up that server as described; no connection was submitted.*
 
 The current discovery probe uses Homey's local address and FTP port `2100`.
 A successful probe identifies a responding FTP service, not necessarily the

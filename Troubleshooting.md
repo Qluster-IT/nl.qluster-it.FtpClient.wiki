@@ -83,9 +83,9 @@ indicator appears, and files are transferred one at a time.
 3. Refresh the directory. If the file is missing, verify that the account can
    write to that folder and review any error shown.
 
-[![Illustration showing the Repair upload command, file selection, upload progress, and checking the result](images/repair-upload.svg)](images/repair-upload.svg)
+[![The actual FTP device menu: choose Repair to open the file browser and reach its upload controls](images/repair-upload-browser.png)](images/repair-upload-browser.png)
 
-*Upload-step illustration, not a Homey screen.*
+*The actual FTP device menu: choose Repair to open the file browser and reach its upload controls. No file was uploaded.*
 
 **Verify:** the uploaded file appears and its downloaded content matches.
 Use the [first transfer test](Getting-Started#verify-your-first-file-transfer).

@@ -22,10 +22,10 @@ saving a base64 export token.
 4. Match the filename extension to the export format. Run once, download the
    saved file, and verify the test entry before adding a schedule.
 
-[![Flow illustration of a streamed Simple (Sys) Log export with success and error paths](images/syslog-stream-export.svg)](images/syslog-stream-export.svg)
+[![FTP Client Flow card example: Set up and test](images/syslog-stream-export-browser.png)](images/syslog-stream-export-browser.png)
 
-*Flow illustration, not a Homey screen. The direct action streams the export
-instead of passing the complete file through a Flow token.*
+*Actual Homey card examples, saved but disabled. They have not been run; follow this page for the full setup and connections.*
+
 
 Do not encode an already-base64 token again. A fixed filename replaces the
 previous report; varying names require a retention plan. Logs can contain

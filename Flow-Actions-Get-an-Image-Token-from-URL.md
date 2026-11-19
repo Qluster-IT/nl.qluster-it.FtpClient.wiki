@@ -36,10 +36,10 @@ Set the duration long enough for the next action to finish. A value of
 Provide a direct image URL, set the availability to `60` seconds, and pass
 **Image** to a compatible notification or image-display action.
 
-[![Flow illustration showing a direct image URL converted to an Image token for a consuming action](images/http-image-token.svg)](images/http-image-token.svg)
+[![FTP Client Flow card example: Retrieve an image from an HTTP URL](images/http-image-token-browser.png)](images/http-image-token-browser.png)
 
-*Flow illustration, not a Homey screen. The **Image** output is a picture
-token, not a text URL.*
+*Actual Homey card examples, saved but disabled. They have not been run; follow this page for the full setup and connections.*
+
 
 For an FTP-hosted image, use [Get an Image Token](Flow-Actions-Get-an-Image-Token)
 instead. See [Examples](Examples) for complete workflows.

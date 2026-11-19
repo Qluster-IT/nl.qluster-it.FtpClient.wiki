@@ -36,10 +36,10 @@ each run. `Date.now()` returns milliseconds since 1 January 1970. If two saves
 happen in the same millisecond (one-thousandth of a second), add another
 distinguishing value so they do not use the same name.
 
-[![Illustration of the fixed filename and the BLL Date.now expression for successive snapshots](images/dynamic-filename.svg)](images/dynamic-filename.svg)
+[![FTP Client Flow card example: Expression syntax](images/dynamic-filename-browser.png)](images/dynamic-filename-browser.png)
 
-*Filename illustration: dynamic names keep separate files and need a
-retention plan.*
+*Actual Homey card examples, saved but disabled. They have not been run; follow this page for the full setup and connections.*
+
 
 ## Human-readable dates
 

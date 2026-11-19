@@ -15,9 +15,9 @@ plays it.
 4. Connect **Get file URL**'s **URL** or **Cloud URL** to **Play URL**'s URL
    field after the URL action succeeds.
 
-[![Illustration of Get file URL connected to Music Url Converter and Homey's speaker](images/music-url-converter.svg)](images/music-url-converter.svg)
+[![FTP Client Flow card example: Set up and test](images/music-url-converter-browser.png)](images/music-url-converter-browser.png)
 
-*Flow illustration, not a Homey screen. Use an address the speaker can reach.*
+*Actual Homey card examples, saved but disabled. They have not been run; follow this page for the full setup and connections.*
 
 Choose the address Homey can reach and check the actual response's
 [format and size](https://github.com/Qluster-IT/nl.qluster-it.MusicUrlConverter/wiki/Formats-and-Limits).

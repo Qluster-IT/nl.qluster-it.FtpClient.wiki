@@ -16,9 +16,9 @@ handles the collection; FTP Client still retrieves each file.
    image action's path field.
 5. Test with a few known image files before adding an AVD display or timing.
 
-[![Illustration of FTP image paths processed one at a time by a JSON loop](images/ftp-image-loop.svg)](images/ftp-image-loop.svg)
+[![FTP Client Flow card example: Set up and test](images/ftp-image-loop-browser.png)](images/ftp-image-loop-browser.png)
 
-*Flow illustration, not a Homey screen. Each item contains one file path.*
+*Actual Homey card examples, saved but disabled. They have not been run; follow this page for the full setup and connections.*
 
 The item already contains the path; do not prepend the directory again.
 Listings can contain folders and non-image files. Looping does not make

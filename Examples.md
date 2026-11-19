@@ -57,11 +57,11 @@ Select a writable test Path, enter an unused destination filename, and
 connect the source URL token to **URL**. Save the Flow, then run it and
 compare the saved file with the source.
 
-![Illustration showing a direct file URL copied to a selected FTP path and checked after upload](images/save-file-from-url.svg)
+![FTP Client Flow card example: Copy a file from a URL](images/save-file-from-url-browser.png)
 
-*Connection illustration: pass the URL, not the file contents, between
-cards. For log archives, prefer the dedicated
-[Simple (Sys) Log export card](FTP-Connection-Flow-Actions-Save-Simple-Sys-Log-export).*
+*Actual Homey card examples, saved but disabled. They have not been run; follow this page for the full setup and connections.*
+
+
 
 ## Save a camera snapshot to a NAS
 
@@ -80,10 +80,10 @@ your camera returns another format.
 5. Select a writable test folder and enter `doorbell-test.jpg` as the filename.
 6. Run the Flow, refresh the FTP folder in **Repair**, and download the file.
 
-[![Flow illustration connecting a camera event's Image token to Save Image Token and an FTP file](images/camera-snapshot-to-ftp.svg)](images/camera-snapshot-to-ftp.svg)
+[![FTP Client Flow card example: Save a camera snapshot to a NAS](images/camera-snapshot-to-ftp-browser.png)](images/camera-snapshot-to-ftp-browser.png)
 
-*Flow illustration, not a Homey screen. Connect the camera's Image token to
-**Save Image Token**.*
+*Actual Homey card examples, saved but disabled. They have not been run; follow this page for the full setup and connections.*
+
 
 | Source | Connect to |
 | --- | --- |
@@ -126,10 +126,10 @@ A fixed name keeps one current image; varying names build an archive and
 need a plan for deleting old files on the server. Avoid storing camera images longer than
 needed, and restrict access to the archive.
 
-[![Illustration comparing a fixed snapshot filename with timestamped files and their retention needs](images/camera-snapshot-retention.svg)](images/camera-snapshot-retention.svg)
+[![FTP Client Flow card example: Keep successive snapshots](images/camera-snapshot-retention-browser.png)](images/camera-snapshot-retention-browser.png)
 
-*Filename illustration: a fixed name replaces one file; varying names need
-an archive-retention plan.*
+*Actual Homey card examples, saved but disabled. They have not been run; follow this page for the full setup and connections.*
+
 
 See the [snapshot-saving discussion](https://community.homey.app/t/70876/93)
 and [BLL coding](BLL-Coding).
@@ -145,10 +145,10 @@ as `track.mp3`; renaming another format to `.mp3` does not convert it.
 3. Connect its output to your speaker app's action that accepts an audio URL.
 4. Use **URL** or **Cloud URL**, depending on which address the speaker can reach.
 
-[![Flow illustration connecting an FTP audio file through Get file URL to a speaker address field](images/audio-playback.svg)](images/audio-playback.svg)
+[![FTP Client Flow card example: Play an audio file on a speaker](images/audio-playback-browser.png)](images/audio-playback-browser.png)
 
-*Flow illustration, not a Homey screen. Generate the URL immediately before
-the speaker action.*
+*Actual Homey card examples, saved but disabled. They have not been run; follow this page for the full setup and connections.*
+
 
 | Source | Connect to |
 | --- | --- |
@@ -176,9 +176,9 @@ Connect **Get file URL**'s **URL** or **Cloud URL** tag to Music Url Converter's
 **Play URL** action, in its **URL** field. Run the URL card first so playback
 receives the newly created address.
 
-[![Flow illustration connecting Get file URL to Music Url Converter and Homey's speaker](images/music-url-converter.svg)](images/music-url-converter.svg)
+[![FTP Client Flow card example: Set up and test](images/music-url-converter-browser.png)](images/music-url-converter-browser.png)
 
-*Flow illustration, not a Homey screen. Connect the URL token to **Play URL**.*
+*Actual Homey card examples, saved but disabled. They have not been run; follow this page for the full setup and connections.*
 
 Start with a short MP3 or WAV. Check the converter's
 [accepted response types and size limits](https://github.com/Qluster-IT/nl.qluster-it.MusicUrlConverter/wiki/Formats-and-Limits):
@@ -211,10 +211,10 @@ and uses this value to create `temperature.txt`. It has not been run.
    in the filename field.
 4. Run the Flow, refresh the folder in **Repair**, and download the file.
 
-[![Flow illustration showing the Base64 value MjA= saved as temperature.txt containing 20](images/save-text-file.svg)](images/save-text-file.svg)
+[![FTP Client Flow card example: First test without a script](images/save-text-file-browser.png)](images/save-text-file-browser.png)
 
-*Flow illustration, not a Homey screen. The input is Base64 for the text
-`20`, not an encrypted value.*
+*Actual Homey card examples, saved but disabled. They have not been run; follow this page for the full setup and connections.*
+
 
 **Expected result:** `temperature.txt` contains exactly `20`.
 
@@ -257,10 +257,10 @@ Use `temperature.txt` as the destination filename. Replace the example value
 with the value your Flow or script supplies. These saves replace the file;
 they do not append readings to a log.
 
-[![Flow illustration showing HomeyScript creating HTML, encoding it, and saving index.html through FTP Client](images/homeyscript-html-file.svg)](images/homeyscript-html-file.svg)
+[![FTP Client Flow card example: Set up and test](images/homeyscript-html-file-browser.png)](images/homeyscript-html-file-browser.png)
 
-*Flow illustration, not a Homey screen. Pass the script's returned text
-token to the FTP action's **File** field.*
+*Actual Homey card examples, saved but disabled. They have not been run; follow this page for the full setup and connections.*
+
 
 See the [community HTML example](https://community.homey.app/t/70876/144).
 
@@ -287,10 +287,10 @@ For variable reports, see
 | Simple (Sys) Log: **Log**, exported as Excel (base64) | **Save File from base64**: **File** |
 | BLL: **Variables**, exported as Excel (base64) | **Save File from base64**: **File** |
 
-[![Flow illustration showing an app's Base64 export token saved as a matching file on FTP](images/app-export-to-ftp.svg)](images/app-export-to-ftp.svg)
+[![FTP Client Flow card example: Export a file supplied by another app](images/app-export-to-ftp-browser.png)](images/app-export-to-ftp-browser.png)
 
-*Flow illustration, not a Homey screen. Use an extension that matches the
-exported bytes.*
+*Actual Homey card examples, saved but disabled. They have not been run; follow this page for the full setup and connections.*
+
 
 **Expected result:** the saved `.xlsx` opens as an Excel workbook containing
 the producer's exported records or variables. Test manually before enabling
@@ -334,10 +334,10 @@ been run.
 | Folder | Configured working-directory root |
 | Filename | `wiki-log-export.csv` |
 
-[![Flow illustration of the streamed log-export action with separate success and error paths](images/syslog-stream-export.svg)](images/syslog-stream-export.svg)
+[![FTP Client Flow card example: Set up and test](images/syslog-stream-export-browser.png)](images/syslog-stream-export-browser.png)
 
-*Flow illustration, not a Homey screen. The export action sends the selected
-file format directly to FTP.*
+*Actual Homey card examples, saved but disabled. They have not been run; follow this page for the full setup and connections.*
+
 
 **Expected result:** the FTP folder contains a readable export. The action
 waits for Simple (Sys) Log to prepare the file, then transfers it as a stream.
@@ -374,10 +374,10 @@ and add **Clear transfer error** after it has been investigated. Add
 **Check FTP connection now** when a Flow needs an immediate check; it reports
 a Flow error if the check fails.
 
-[![Flow illustration separating connection-status changes from transfer failures and the latched alert](images/monitor-ftp-events.svg)](images/monitor-ftp-events.svg)
+[![FTP Client Flow card example: Monitor FTP availability](images/monitor-ftp-events-browser.png)](images/monitor-ftp-events-browser.png)
 
-*Flow illustration, not a Homey screen. Connection status and transfer alerts
-are separate signals.*
+*Actual Homey card examples, saved but disabled. They have not been run; follow this page for the full setup and connections.*
+
 
 **Expected result:** the ready/unavailable triggers run only when status
 changes. The transfer-failure trigger runs for each failed operation, even
@@ -396,10 +396,10 @@ and treats it as the root for every device Flow operation.
 3. Enter only the filename `temperature.txt` (or use a relative path).
 4. Run the action and browse the root's `exports` folder in Repair.
 
-[![Path illustration showing Homey/Automation as the configured FTP root and exports/file.csv as a relative path](images/working-directory-root.svg)](images/working-directory-root.svg)
+[![FTP Client Flow card example: Set up and test](images/ftp-image-loop-browser.png)](images/ftp-image-loop-browser.png)
 
-*Path illustration, not a Homey screen. The physical root prefix is hidden
-from Repair and the Flow picker.*
+*Actual FTP cards using a folder and file path relative to the configured working directory. This saved example is disabled and has not been run.*
+
 
 **Expected result:** FTP Client saves to
 `Homey/Automation/exports/temperature.txt` on the server, while the browser
@@ -427,10 +427,10 @@ https://etc.athom.com/logo/transparent/128.png
 3. Connect its **Image** token to a compatible display or notification action,
    with no delay between the actions.
 
-[![Flow illustration connecting a direct HTTP image URL to Get an Image Token from URL and a consumer action](images/http-image-token.svg)](images/http-image-token.svg)
+[![FTP Client Flow card example: Retrieve an image from an HTTP URL](images/http-image-token-browser.png)](images/http-image-token-browser.png)
 
-*Flow illustration, not a Homey screen. Use a direct image URL and pass the
-Image token immediately to its consumer.*
+*Actual Homey card examples, saved but disabled. They have not been run; follow this page for the full setup and connections.*
+
 
 **Expected result:** the receiving action displays the Homey logo. Replace
 the URL with your own direct image address once the token connection works.
@@ -462,10 +462,10 @@ It covers the named loop, per-item image token, and **Set Camera Image** action.
 | JSON Handler trigger: **Item as text** | **Get an Image Token**: filename/path |
 | **Get an Image Token**: **Image** | AVD **Set Camera Image**: image-token input |
 
-[![Flow illustration showing a JSON file list processed one image path at a time](images/ftp-image-loop.svg)](images/ftp-image-loop.svg)
+[![FTP Client Flow card example: Set up and test](images/ftp-image-loop-browser.png)](images/ftp-image-loop-browser.png)
 
-*Flow illustration, not a Homey screen. Each loop iteration passes one path
-to **Get an Image Token**.*
+*Actual Homey card examples, saved but disabled. They have not been run; follow this page for the full setup and connections.*
+
 
 **Expected result:** each valid path produces an image update on the selected
 AVD camera field. The field shows one image at a time; use a small collection
@@ -488,10 +488,10 @@ identifies the failed operation. Do not start the normal consuming action
 from the error branch or treat a failed upload as a successful save.
 Keep passwords and private download URLs out of notifications and logs.
 
-[![Flow illustration showing success and error outputs going to separate actions](images/flow-error-handling.svg)](images/flow-error-handling.svg)
+[![FTP Client Flow card example: Handle errors and execution order](images/flow-error-handling-browser.png)](images/flow-error-handling-browser.png)
 
-*Flow illustration, not a Homey screen. Continue normal processing only from
-the success output.*
+*Actual Homey card examples, saved but disabled. They have not been run; follow this page for the full setup and connections.*
+
 
 For a failed test, locate the first failing card, correct its input or server
 configuration, and run the small test again. See [Troubleshooting](Troubleshooting)

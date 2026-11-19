@@ -37,10 +37,10 @@ step, and the error output to a short notification or log message.
 5. After success, open [Repair](FTP-Connection#file-browser),
    refresh that directory, and download `download-test.txt`.
 
-![Illustration showing a source file URL streamed through Homey into an FTP destination and then checked](images/save-file-from-url.svg)
+![FTP Client Flow card example: Copy a file from a URL](images/save-file-from-url-browser.png)
 
-*Connection illustration: the URL points to the source file; Path and
-Filename choose where its unchanged bytes are saved.*
+*Actual Homey card examples, saved but disabled. They have not been run; follow this page for the full setup and connections.*
+
 
 The downloaded copy should contain the same text as the source. Renaming
 the extension does not convert the file.
