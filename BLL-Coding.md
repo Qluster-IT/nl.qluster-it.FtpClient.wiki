@@ -10,8 +10,9 @@ An **expression** is a small piece of code that BLL turns into a value, such
 as the current time. FTP Client supports these expressions in the fields below.
 
 - **URL** in **Get an Image Token from URL**.
-- **Path / Filename** in **Get an Image Token**, **Save Image Token**, and
-  **Save File from base64**, and **Save file from URL**.
+- **Path / Filename** in **Get an Image Token**, **Save Image Token**,
+  **Save File from base64**, **Save a Simple (Sys) Log export**, and
+  **Save file from URL**.
 
 The FTP file/folder selectors and the base64 **File** content do not evaluate
 these expressions. Put filename expressions in a supported filename field,
@@ -38,7 +39,7 @@ distinguishing value so they do not use the same name.
 
 [![FTP Client Flow card example: Expression syntax](images/dynamic-filename-browser.png)](images/dynamic-filename-browser.png)
 
-*Actual Homey card examples, saved but disabled. They have not been run; follow this page for the full setup and connections.*
+*A filename can include a BLL date expression.*
 
 
 ## Human-readable dates

@@ -17,7 +17,7 @@ The save action expects base64 file data, not plain text.
 
 [![FTP Client Flow card example: Set up and test](images/homeyscript-html-file-browser.png)](images/homeyscript-html-file-browser.png)
 
-*Actual Homey card examples, saved but disabled. They have not been run; follow this page for the full setup and connections.*
+*Save File from base64 accepts encoded file contents and a destination filename.*
 
 
 The example converts UTF-8 bytes with `Buffer.from(text, 'utf8').toString('base64')`.

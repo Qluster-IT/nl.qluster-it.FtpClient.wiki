@@ -38,7 +38,7 @@ Provide a direct image URL, set the availability to `60` seconds, and pass
 
 [![FTP Client Flow card example: Retrieve an image from an HTTP URL](images/http-image-token-browser.png)](images/http-image-token-browser.png)
 
-*Actual Homey card examples, saved but disabled. They have not been run; follow this page for the full setup and connections.*
+*Enter a direct image URL and choose how long the token remains available.*
 
 
 For an FTP-hosted image, use [Get an Image Token](Flow-Actions-Get-an-Image-Token)

@@ -17,7 +17,7 @@ plays it.
 
 [![FTP Client Flow card example: Set up and test](images/music-url-converter-browser.png)](images/music-url-converter-browser.png)
 
-*Actual Homey card examples, saved but disabled. They have not been run; follow this page for the full setup and connections.*
+*Get file URL supplies the address to pass to the playback action.*
 
 Choose the address Homey can reach and check the actual response's
 [format and size](https://github.com/Qluster-IT/nl.qluster-it.MusicUrlConverter/wiki/Formats-and-Limits).

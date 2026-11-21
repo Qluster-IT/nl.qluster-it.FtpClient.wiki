@@ -11,7 +11,7 @@ These workflows build on examples discussed in the
 checked against the current app. Other apps supply the triggers and consuming
 actions that use the file or image; their exact card names can vary.
 
-Tap any diagram to open the full-size image for zooming on a phone.
+Tap a linked image to open it at full size for zooming on a phone.
 
 **On this page**
 
@@ -59,7 +59,7 @@ compare the saved file with the source.
 
 ![FTP Client Flow card example: Copy a file from a URL](images/save-file-from-url-browser.png)
 
-*Actual Homey card examples, saved but disabled. They have not been run; follow this page for the full setup and connections.*
+*Enter a direct source URL and a destination filename.*
 
 
 
@@ -82,7 +82,7 @@ your camera returns another format.
 
 [![FTP Client Flow card example: Save a camera snapshot to a NAS](images/camera-snapshot-to-ftp-browser.png)](images/camera-snapshot-to-ftp-browser.png)
 
-*Actual Homey card examples, saved but disabled. They have not been run; follow this page for the full setup and connections.*
+*This example passes an Image token from a URL action to Save Image Token.*
 
 
 | Source | Connect to |
@@ -128,7 +128,7 @@ needed, and restrict access to the archive.
 
 [![FTP Client Flow card example: Keep successive snapshots](images/camera-snapshot-retention-browser.png)](images/camera-snapshot-retention-browser.png)
 
-*Actual Homey card examples, saved but disabled. They have not been run; follow this page for the full setup and connections.*
+*The destination filename can include a BLL date expression.*
 
 
 See the [snapshot-saving discussion](https://community.homey.app/t/70876/93)
@@ -147,7 +147,7 @@ as `track.mp3`; renaming another format to `.mp3` does not convert it.
 
 [![FTP Client Flow card example: Play an audio file on a speaker](images/audio-playback-browser.png)](images/audio-playback-browser.png)
 
-*Actual Homey card examples, saved but disabled. They have not been run; follow this page for the full setup and connections.*
+*Get file URL supplies the address to pass to a speaker action.*
 
 
 | Source | Connect to |
@@ -178,7 +178,7 @@ receives the newly created address.
 
 [![FTP Client Flow card example: Set up and test](images/music-url-converter-browser.png)](images/music-url-converter-browser.png)
 
-*Actual Homey card examples, saved but disabled. They have not been run; follow this page for the full setup and connections.*
+*Pass a Get file URL output to Music Url Converter's Play URL action.*
 
 Start with a short MP3 or WAV. Check the converter's
 [accepted response types and size limits](https://github.com/Qluster-IT/nl.qluster-it.MusicUrlConverter/wiki/Formats-and-Limits):
@@ -202,9 +202,6 @@ Copy this value into **File**, without adding quotes:
 MjA=
 ```
 
-The saved HP2023 example **FTP Client Wiki - Save a text file** is disabled
-and uses this value to create `temperature.txt`. It has not been run.
-
 1. Add **Save File from base64** to a Flow you can run manually.
 2. Select your FTP Connection and a writable test directory.
 3. Paste the base64 value above into **File** and enter `temperature.txt`
@@ -213,7 +210,7 @@ and uses this value to create `temperature.txt`. It has not been run.
 
 [![FTP Client Flow card example: First test without a script](images/save-text-file-browser.png)](images/save-text-file-browser.png)
 
-*Actual Homey card examples, saved but disabled. They have not been run; follow this page for the full setup and connections.*
+*The card shows another base64 value and destination filename.*
 
 
 **Expected result:** `temperature.txt` contains exactly `20`.
@@ -259,7 +256,7 @@ they do not append readings to a log.
 
 [![FTP Client Flow card example: Set up and test](images/homeyscript-html-file-browser.png)](images/homeyscript-html-file-browser.png)
 
-*Actual Homey card examples, saved but disabled. They have not been run; follow this page for the full setup and connections.*
+*Pass the script's encoded text to the save action and choose a filename.*
 
 
 See the [community HTML example](https://community.homey.app/t/70876/144).
@@ -289,7 +286,7 @@ For variable reports, see
 
 [![FTP Client Flow card example: Export a file supplied by another app](images/app-export-to-ftp-browser.png)](images/app-export-to-ftp-browser.png)
 
-*Actual Homey card examples, saved but disabled. They have not been run; follow this page for the full setup and connections.*
+*The direct Simple (Sys) Log action can save an Excel export.*
 
 
 **Expected result:** the saved `.xlsx` opens as an Excel workbook containing
@@ -311,22 +308,17 @@ Base64 token.
 **Requires:** Simple (Sys) Log installed and running, a working FTP Connection
 with write access, and Advanced Flow if you want to add an error path.
 
-The saved HP2023 example **FTP Client Wiki - Direct log export** is disabled
-and uses CSV at the FTP root as `wiki-log-export.csv`. It sends the action's
-success output to an Info log and its error output to an Error log; it has not
-been run.
-
 1. Add **Save a Simple (Sys) Log export** and select the FTP Connection.
-2. Choose **CSV**, **Excel (.xlsx)**, or **JSON**. For the saved example,
-   choose **CSV**.
-3. Optionally select a destination folder; the saved example uses the
-   configured working-directory root.
-4. Enter a filename, including a matching extension. The saved example uses
+2. Choose **CSV**, **Excel (.xlsx)**, or **JSON**. For this example, choose
+   **CSV**.
+3. Optionally select a destination folder; this example uses the configured
+   working-directory root.
+4. Enter a filename, including a matching extension, such as
    `wiki-log-export.csv`.
 5. Connect a manual trigger or schedule to the action. In Advanced Flow,
    connect success to an Info log and error to a separate Error log.
-6. Save and review the Flow. When ready, enable it, then inspect and download
-   the export in the Repair browser.
+6. Save and review the Flow. Run the manual trigger or wait for the schedule,
+   then inspect and download the export in the Repair browser.
 
 | Setting | Example |
 | --- | --- |
@@ -336,7 +328,7 @@ been run.
 
 [![FTP Client Flow card example: Set up and test](images/syslog-stream-export-browser.png)](images/syslog-stream-export-browser.png)
 
-*Actual Homey card examples, saved but disabled. They have not been run; follow this page for the full setup and connections.*
+*Choose an export format and a matching destination filename.*
 
 
 **Expected result:** the FTP folder contains a readable export. The action
@@ -358,8 +350,7 @@ individual errors. FTP status and the transfer-error alert are independent:
 a failed file operation sets the alert but does not itself mean the FTP
 server is unavailable.
 
-The saved HP2023 example **FTP Client Wiki - Monitor FTP events** is disabled
-and contains three independent trigger branches:
+Create three independent trigger branches:
 
 1. **FTP became ready** → add a Simple (Sys) Log Info entry.
 2. **FTP became unavailable** → add a Simple (Sys) Log Warning entry.
@@ -367,7 +358,7 @@ and contains three independent trigger branches:
    **Operation**, **File path**, and **Reason** tokens.
 4. Select the same FTP Connection device for each trigger and keep private
    URLs and credentials out of the log messages.
-5. Save and review the Flow before enabling it. This example has not been run.
+5. Save and review the Flow before enabling it.
 
 Use **Transfer error is active** in a separate Flow to check the latched alert,
 and add **Clear transfer error** after it has been investigated. Add
@@ -376,7 +367,7 @@ a Flow error if the check fails.
 
 [![FTP Client Flow card example: Monitor FTP availability](images/monitor-ftp-events-browser.png)](images/monitor-ftp-events-browser.png)
 
-*Actual Homey card examples, saved but disabled. They have not been run; follow this page for the full setup and connections.*
+*Use separate triggers for readiness changes and failed transfers.*
 
 
 **Expected result:** the ready/unavailable triggers run only when status
@@ -398,7 +389,7 @@ and treats it as the root for every device Flow operation.
 
 [![FTP Client Flow card example: Set up and test](images/ftp-image-loop-browser.png)](images/ftp-image-loop-browser.png)
 
-*Actual FTP cards using a folder and file path relative to the configured working directory. This saved example is disabled and has not been run.*
+*A folder and image path are selected relative to the configured root.*
 
 
 **Expected result:** FTP Client saves to
@@ -429,7 +420,7 @@ https://etc.athom.com/logo/transparent/128.png
 
 [![FTP Client Flow card example: Retrieve an image from an HTTP URL](images/http-image-token-browser.png)](images/http-image-token-browser.png)
 
-*Actual Homey card examples, saved but disabled. They have not been run; follow this page for the full setup and connections.*
+*Enter a direct image URL and choose how long the token remains available.*
 
 
 **Expected result:** the receiving action displays the Homey logo. Replace
@@ -464,7 +455,7 @@ It covers the named loop, per-item image token, and **Set Camera Image** action.
 
 [![FTP Client Flow card example: Set up and test](images/ftp-image-loop-browser.png)](images/ftp-image-loop-browser.png)
 
-*Actual Homey card examples, saved but disabled. They have not been run; follow this page for the full setup and connections.*
+*Get files (JSON) lists paths; Get an Image Token retrieves an image.*
 
 
 **Expected result:** each valid path produces an image update on the selected
@@ -490,7 +481,7 @@ Keep passwords and private download URLs out of notifications and logs.
 
 [![FTP Client Flow card example: Handle errors and execution order](images/flow-error-handling-browser.png)](images/flow-error-handling-browser.png)
 
-*Actual Homey card examples, saved but disabled. They have not been run; follow this page for the full setup and connections.*
+*Check FTP connection now and Clear transfer error serve different purposes.*
 
 
 For a failed test, locate the first failing card, correct its input or server

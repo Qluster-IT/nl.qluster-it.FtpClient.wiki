@@ -17,7 +17,7 @@ an ordinary FTP server.
 
 [![The actual FTP Client pairing form, with an example hostname](images/server-connection-browser.png)](images/server-connection-browser.png)
 
-*The actual FTP Client pairing form, with an example hostname. Enter the companion server address and FTP port here after setting up that server as described; no connection was submitted.*
+*For a custom connection, enter the server address and FTP port.*
 
 
 The current discovery probe uses Homey's local address and FTP port `5081`.

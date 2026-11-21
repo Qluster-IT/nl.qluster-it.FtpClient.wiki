@@ -39,7 +39,7 @@ list that folder. See
 
 [![The actual FTP Client pairing form](images/server-connection-browser.png)](images/server-connection-browser.png)
 
-*The actual FTP Client pairing form. Start with your server address and port, then review the security settings described on this page; no connection was submitted.*
+*Enter the server's address and port when adding a custom connection.*
 
 
 ### Work (Default) Directory
@@ -94,7 +94,7 @@ check, **FTP is ready** as a Flow condition, and the **FTP became ready** or
 
 [![FTP Client Flow card example: Status and transfer alerts](images/ftp-status-light-browser.png)](images/ftp-status-light-browser.png)
 
-*Actual Homey card examples, saved but disabled. They have not been run; follow this page for the full setup and connections.*
+*These conditions check readiness and the transfer-error alert separately.*
 
 
 Every failed upload or download also fires **A transfer failed**, including
@@ -121,7 +121,7 @@ one. The settings label calls the encrypted options **SSL**.
 
 [![The actual Get URL card for a selected file](images/audio-playback-browser.png)](images/audio-playback-browser.png)
 
-*The actual Get URL card for a selected file. Choose how its links are generated in the device settings described on this page; this saved example is disabled and has not been run.*
+*Get file URL returns separate local and cloud links for the selected file.*
 
 
 The three URL settings are independent. For example, you can load picker icons
@@ -152,8 +152,7 @@ Right-click an item to open its context menu on desktop. On touch devices, use
 the item's controls or press and hold where the Homey interface supports it.
 Folder deletion may delete its contents as well.
 
-See [Getting started](Getting-Started) for the upload steps and their
-illustrations.
+See [Getting started](Getting-Started) for the upload steps.
 
 ### Uploads and temporary downloads
 
@@ -190,9 +189,9 @@ defaults to **Local (SSL)** for new devices.
   the download or image just before you need it. The separate
   [Get file URL](Flow-Actions-Get-file-URL) card uses BLL's URL helper, not
   this lifetime setting.
-- **Size and frequency:** Homey holds downloaded file data in memory. Test
-  with small files before large exports or frequent image loops; more or
-  larger simultaneous work needs more memory and transfer time. Browser
+- **Size and frequency:** **Get file URL** loads the file into memory.
+  Repair downloads and FTP image tokens instead use temporary storage. Test
+  with small files before large exports or frequent image loops. Browser
   uploads and base64 Flow tokens are handled differently, so a successful
   browser upload does not tell you how large a Flow upload can be.
 - **Storage:** fixed filenames replace files, while varying filenames grow

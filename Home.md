@@ -69,7 +69,7 @@ settings and Flow cards can change between app versions.
 
 [![FTP Client Flow card example: Status and transfer alerts](images/ftp-status-light-browser.png)](images/ftp-status-light-browser.png)
 
-*Actual Homey card examples, saved but disabled. They have not been run; follow this page for the full setup and connections.*
+*Use these conditions to check FTP readiness and the separate transfer-error alert.*
 
 
 

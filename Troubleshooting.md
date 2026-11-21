@@ -85,7 +85,7 @@ indicator appears, and files are transferred one at a time.
 
 [![The actual FTP device menu: choose Repair to open the file browser and reach its upload controls](images/repair-upload-browser.png)](images/repair-upload-browser.png)
 
-*The actual FTP device menu: choose Repair to open the file browser and reach its upload controls. No file was uploaded.*
+*Choose Repair from the device menu to open the file browser.*
 
 **Verify:** the uploaded file appears and its downloaded content matches.
 Use the [first transfer test](Getting-Started#verify-your-first-file-transfer).

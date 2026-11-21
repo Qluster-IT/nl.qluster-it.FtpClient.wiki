@@ -3,12 +3,12 @@
 [Home](Home) / Getting started
 
 Let's connect your server and check that you can upload and download a small
-file. You don't need to create a Flow for this first test. On a phone, tap an
-illustration to open the full-size image for zooming.
+file. You don't need to create a Flow for this first test. On a phone, tap a
+linked image to open it at full size for zooming.
 
 [![The actual Save file card with a small example and destination filename](images/save-text-file-browser.png)](images/save-text-file-browser.png)
 
-*The actual Save file card with a small example and destination filename. It is saved but disabled, and has not been run; follow this page to make your own first transfer.*
+*A Flow can also save a small file using the base64 save action.*
 
 **On this page**
 
@@ -62,7 +62,7 @@ so you do not replace an existing file.
 
 [![The actual FTP Client pairing form](images/server-connection-browser.png)](images/server-connection-browser.png)
 
-*The actual FTP Client pairing form. Start with your server address and port, then review the security settings described on this page; no connection was submitted.*
+*Enter the server's address and port when adding a custom connection.*
 
 
 The default FTP port is **21**. Your server may use a different port; use the
@@ -87,7 +87,7 @@ work; FTP Client displays their paths relative to the root.
 
 [![Actual FTP cards using a folder and file path relative to the configured working directory](images/ftp-image-loop-browser.png)](images/ftp-image-loop-browser.png)
 
-*Actual FTP cards using a folder and file path relative to the configured working directory. This saved example is disabled and has not been run.*
+*A folder and image path are selected relative to the configured root.*
 
 See the [working-directory example](Examples#keep-file-operations-inside-a-working-directory)
 for how a selected folder and a filename combine.
@@ -138,7 +138,7 @@ directory when the setting is empty.
 
 [![The actual FTP device menu: choose Repair to open the file browser and reach its upload controls](images/repair-upload-browser.png)](images/repair-upload-browser.png)
 
-*The actual FTP device menu: choose Repair to open the file browser and reach its upload controls. No file was uploaded.*
+*Choose Repair from the device menu to open the file browser.*
 
 
 Right-click or long-press within a folder to access its upload command,
@@ -171,7 +171,7 @@ FTP Client checks for this local service on port `5081`.
 
 [![The actual FTP Client pairing form, with an example hostname](images/server-connection-browser.png)](images/server-connection-browser.png)
 
-*The actual FTP Client pairing form, with an example hostname. Enter the companion server address and FTP port here after setting up that server as described; no connection was submitted.*
+*For a custom connection, enter the server address and FTP port.*
 
 Micro Web Server's HTTP hosting is for your local network. Do not expose it
 to the internet by forwarding ports just to use FTP Client. See its
@@ -193,7 +193,7 @@ current Homey compatibility before installing it.
 
 [![The actual FTP Client pairing form, with an example hostname](images/server-connection-browser.png)](images/server-connection-browser.png)
 
-*The actual FTP Client pairing form, with an example hostname. Enter the companion server address and FTP port here after setting up that server as described; no connection was submitted.*
+*For a custom connection, enter the server address and FTP port.*
 
 ## Connect a NAS or another FTP server
 

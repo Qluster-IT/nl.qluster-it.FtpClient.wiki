@@ -39,7 +39,7 @@ step, and the error output to a short notification or log message.
 
 ![FTP Client Flow card example: Copy a file from a URL](images/save-file-from-url-browser.png)
 
-*Actual Homey card examples, saved but disabled. They have not been run; follow this page for the full setup and connections.*
+*Enter a direct source URL and a destination filename.*
 
 
 The downloaded copy should contain the same text as the source. Renaming

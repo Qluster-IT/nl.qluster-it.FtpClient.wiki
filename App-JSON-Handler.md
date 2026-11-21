@@ -18,7 +18,7 @@ handles the collection; FTP Client still retrieves each file.
 
 [![FTP Client Flow card example: Set up and test](images/ftp-image-loop-browser.png)](images/ftp-image-loop-browser.png)
 
-*Actual Homey card examples, saved but disabled. They have not been run; follow this page for the full setup and connections.*
+*Get files (JSON) supplies paths that can be processed one at a time.*
 
 The item already contains the path; do not prepend the directory again.
 Listings can contain folders and non-image files. Looping does not make

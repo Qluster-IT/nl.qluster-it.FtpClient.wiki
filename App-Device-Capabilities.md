@@ -17,7 +17,7 @@ not just the file's address.
 
 [![FTP Client Flow card example: Set up and test](images/ftp-image-loop-browser.png)](images/ftp-image-loop-browser.png)
 
-*Actual Homey card examples, saved but disabled. They have not been run; follow this page for the full setup and connections.*
+*Get files (JSON) lists paths; Get an Image Token retrieves an image.*
 
 
 Follow [the FTP camera walkthrough](https://github.com/Qluster-IT/nl.qluster-it.DeviceCapabilities/wiki/AVD-Camera-Fields#example-display-images-from-an-ftp-folder)

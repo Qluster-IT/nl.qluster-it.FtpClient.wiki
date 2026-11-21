@@ -24,7 +24,7 @@ saving a base64 export token.
 
 [![FTP Client Flow card example: Set up and test](images/syslog-stream-export-browser.png)](images/syslog-stream-export-browser.png)
 
-*Actual Homey card examples, saved but disabled. They have not been run; follow this page for the full setup and connections.*
+*Choose the export format and a matching destination filename.*
 
 
 Do not encode an already-base64 token again. A fixed filename replaces the
